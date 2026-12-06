@@ -1,5 +1,5 @@
 Zaak·Kasus · tweetalige detective-taalapp (Nederlands ⇄ Bahasa Indonesia)
-Versie 1 · fase 1: beginscherm, leerrichting, instellingen en zaak 1 (Huize Ravensteyn, Starter).
+Versie 2 · fase 2: tik-op-woord, woordenlijst met flitskaarten, voorlezen (ook per personage), koppeling met Indonesisch oefenen, voortgang bewaren en terugzetten.
 
 Online zetten (GitHub Pages)
 1. Maak op github.com een openbare repo "zaak-kasus" aan.
