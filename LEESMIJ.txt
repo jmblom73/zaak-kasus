@@ -1,5 +1,5 @@
 Zaak·Kasus · tweetalige detective-taalapp (Nederlands ⇄ Bahasa Indonesia)
-Versie 3 · fase 3: spreekverhoor met spraakherkenning, plus alles uit fase 1 en 2.
+Versie 4 · fase 4: zes zaken (2 per niveau, 3 in Nederland en 3 in Indonesië), griezelmodus voor de Indonesische zaken.
 
 Online zetten (GitHub Pages)
 1. Maak op github.com een openbare repo "zaak-kasus" aan.
