@@ -1,5 +1,5 @@
 Zaak·Kasus · tweetalige detective-taalapp (Nederlands ⇄ Bahasa Indonesia)
-Versie 5 · december 2026 · https://jmblom73.github.io/zaak-kasus/
+Versie 6 · december 2026 (met illustraties) · https://jmblom73.github.io/zaak-kasus/
 
 WAT IS HET
 Je lost zes detectivezaken op en leert onderweg Indonesisch (of, als Indonesiër, Nederlands).

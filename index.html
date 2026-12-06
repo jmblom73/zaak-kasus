@@ -105,6 +105,32 @@ body[data-spook="1"]{--bg:#120C0E;--ink:#F3E9D8;--soft:#D9CBB6;--card:#1E1418;--
 .medal .ms{width:2.6rem;height:2.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pale);font-weight:700;font-size:1.1rem}
 .medal.got{border:1px solid #B8913F;background:var(--card);color:var(--ink)}.medal.got .ms{background:#B8913F;color:#1E1418}
 .medal .small{font-size:.72rem;line-height:1.3}
+.art{display:block;width:100%;height:100%}
+.heroWrap{border-radius:1.1rem;overflow:hidden;border:2px solid #B8913F;box-shadow:0 8px 24px rgba(30,20,24,.25);aspect-ratio:360/210}
+.thumb{display:block;margin:-1rem -1.1rem .6rem;height:7.5rem;overflow:hidden;border-radius:1rem 1rem 0 0;border-bottom:2px solid #B8913F}
+.banner{position:relative;border-radius:1rem;overflow:hidden;aspect-ratio:360/180;border:2px solid #B8913F}
+.pt{display:block;flex:none}.mini{display:inline-flex;width:1.5rem;height:1.5rem;margin-right:.35rem;vertical-align:middle;align-items:center;justify-content:center}.mini svg{width:100%;height:100%}
+.pc{display:inline-flex;align-items:center}
+.cell .tok{overflow:hidden;padding:0;background:transparent}.cell .tok svg{width:100%;height:100%}.cell .tok.obj{background:#FFFCF6;border:2px solid #2A1D21}
+.flick{animation:flick 2.6s ease-in-out infinite}.flick.slow{animation-duration:4s}@keyframes flick{0%,100%{opacity:1}45%{opacity:.75}55%{opacity:.9}70%{opacity:.6}}
+.twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.glow{animation:gl 4s ease-in-out infinite}@keyframes gl{50%{opacity:.05}}
+.float{animation:fl 4s ease-in-out infinite}.float.slow{animation-duration:7s}@keyframes fl{50%{transform:translateY(-7px)}}
+.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(3px) rotate(-1deg)}}
+.sway{animation:sw 5s ease-in-out infinite}@keyframes sw{50%{transform:rotate(2deg)}}
+.ripple{animation:rp 3s ease-in-out infinite}@keyframes rp{50%{transform:translateX(10px);opacity:.25}}
+.drift{animation:dr 12s ease-in-out infinite}@keyframes dr{50%{transform:translateX(30px)}}
+.drive{animation:dv 9s ease-in-out infinite}@keyframes dv{50%{transform:translateX(60px)}}
+.glint{animation:gt 6s ease-in-out infinite}@keyframes gt{50%{transform:translate(-4px,3px) rotate(-3deg)}}
+.lantern{animation:sw 4s ease-in-out infinite;transform-origin:300px 88px}
+.partyWrap{overflow:hidden}.party i{position:absolute;top:-10%;width:8px;height:12px;border-radius:2px;animation:fall 2.4s ease-in forwards;opacity:0}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(240px) rotate(360deg)}}
+.stamp{position:absolute;right:8%;top:16%;padding:.3rem .9rem;border:4px solid #9E2A3A;color:#9E2A3A;background:rgba(255,252,246,.85);font-family:Limelight,Georgia,serif;font-size:1.7rem;letter-spacing:.12em;transform:rotate(-12deg);animation:stamp .6s .3s cubic-bezier(.2,1.6,.4,1) both;border-radius:.3rem}
+@keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(2.4)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
+.stars.drop span{display:inline-block;animation:sd .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes sd{0%{opacity:0;transform:translateY(-30px) scale(.4)}100%{opacity:1;transform:none}}
+.medal.got .ms{position:relative;overflow:hidden}.medal.got .ms::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{40%,100%{transform:translateX(120%)}}
+.nw{white-space:nowrap}.case.dark .small,.case.dark .muted{color:#D9CBB6}
 :focus-visible{outline:3px solid #B8913F;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -219,7 +245,7 @@ function tapText(txt,c,lg){if(!c)return esc(txt);const toks=txt.split(/(\s+)/).f
   for(const cand of m){let ok=true;for(let j=0;j<cand.f.length;j++){const tk=toks[i+2*j];if(tk===undefined||/^\s+$/.test(tk)||clean(tk)!==cand.f[j]){ok=false;break}}if(ok){hit=cand;break}}
   if(!hit){out+=esc(x);continue}const end=i+2*(hit.f.length-1),raw=toks.slice(i,end+1).join('');
   const lead=raw.match(/^[“"'(]*/)[0],trail=raw.match(/[.,!?:;”"')…]*$/)[0],core=raw.slice(lead.length,raw.length-trail.length);
-  out+=esc(lead)+`<button class="w" data-act="word" data-w="${hit.i}">${esc(core)}</button>`+esc(trail);i=end}
+  out+=`<span class="nw">${esc(lead)}<button class="w" data-act="word" data-w="${hit.i}">${esc(core)}</button>${esc(trail)}</span>`;i=end}
  return out}
 // Een tekstregel: de taal die je leert groot (met tikbare woorden en een luidspreker), de vertaling eronder.
 function ln(o,showNat,c,voice){const sh=showNat===undefined?trOn():showNat;const id='L'+(LINES.push({o,voice})-1);
@@ -254,10 +280,10 @@ function readAllBtn(lines,voice){if(!HAS_TTS)return '';const id='L'+(LINES.push(
 function home(){
  const z=ZAKEN.map((c,i)=>{const st=S.cases[c.id];const lab=`${c.country} · ${LVL[c.level][nat()]}`;
   const right=st&&st.solved?`<span style="color:var(--brass-t);font-weight:700">${'★'.repeat(st.stars)}${'☆'.repeat(3-st.stars)} · ${esc(t('solved'))}</span>`:st&&st.step>0?`<span class="small" style="color:var(--acc-t);font-weight:700">${esc(t('cont'))}</span>`:'';
-  const sp=c.tone==='griezel';return `<button class="case${sp?' dark':''}" data-act="open" data-i="${i}"><span class="k">${i+1} · ${esc(lab.toUpperCase())}</span><span class="n">${esc(c.place)}</span><span class="small muted">${esc(c.title[nat()])}</span>${right}</button>`}).join('');
+  const sp=c.tone==='griezel';return `<button class="case${sp?' dark':''}" data-act="open" data-i="${i}"><span class="thumb">${scene(c.id,c.level)}</span><span class="k">${i+1} · ${esc(lab.toUpperCase())}</span><span class="n">${esc(c.place)}</span><span class="small muted">${esc(c.title[nat()])}</span>${right}</button>`}).join('');
  const l='';
  const solvedN=Object.values(S.cases).filter(x=>x.solved).length;
- return `<div style="display:flex;flex-direction:column;gap:.25rem"><span class="eye">Detective-taalapp · NL ⇄ ID</span><h1>Zaak·Kasus</h1><p class="muted">${esc(t('tag'))}</p></div>
+ return `<div class="heroWrap">${duo()}</div><div style="display:flex;flex-direction:column;gap:.25rem"><span class="eye">Detective-taalapp · NL ⇄ ID</span><h1>Zaak·Kasus</h1><p class="muted">${esc(t('tag'))}</p></div>
  <div class="seg" role="group" aria-label="${esc(t('dir'))}"><button data-act="dir" data-v="nl" aria-pressed="${S.dir==='nl'}" lang="nl">Ik leer Indonesisch</button><button data-act="dir" data-v="id" aria-pressed="${S.dir==='id'}" lang="id">Saya belajar bahasa Belanda</button></div>
  <span class="eye" style="color:var(--pet-t)">${esc(t('cases'))}</span>${z}${l}
  <nav class="nav3" aria-label="Menu"><button class="btn soft" data-act="words">${esc(t('words'))}<span>${wordCount()} ${esc(t('learned'))}</span></button><button class="btn soft" data-act="dossier">${esc(t('dossier'))}<span>${solvedN} ${esc(t('solved').toLowerCase())}</span></button><button class="btn soft" data-act="settings">${esc(t('settings'))}</button></nav>`}
@@ -276,8 +302,8 @@ const curCase=()=>view.screen==='caseView'||view.screen==='notebook'?ZAKEN[view.
 const lvl=()=>{const c=curCase();return c?c.level:'S'};
 // Starter: vertaling zichtbaar (instelbaar); Gevorderd: op verzoek; Lanjut: alleen per woord.
 const trOn=()=>lvl()==='L'?false:tmp.tr!==undefined?tmp.tr:(lvl()==='S'&&S.show==='both');
-function sIntro(c){return `<div class="doc paper"><span class="eye" style="color:#7A1F2B">${esc(c.intro.kind[tgt()])}</span><h2 lang="${tgt()}">${esc(c.intro.title[tgt()])}</h2>${trOn()?`<p class="nt">${esc(c.intro.title[nat()])}</p>`:''}${c.intro.lines.map(l=>ln(l,trOn(),c)).join('')}</div><p class="small muted">${esc(t('tapHint'))}</p><div class="row2">${trToggle()}${readAllBtn(c.intro.lines)}</div>${nextBtn()}`}
-function sDoc(c,st,s){const d=c.docs[s.i];if(d.scare&&S.spooky&&c.level!=='S'&&!tmp.scared){tmp.scared=1;setTimeout(scare,700)}return `<div class="doc"><span class="eye">${esc(d.kind[tgt()])}${trOn()?' · '+esc(d.kind[nat()]):''}</span><h2 lang="${tgt()}" style="color:var(--acc-t)">${esc(d.title[tgt()])}</h2>${d.lines.map(l=>ln(l,trOn(),c,d.voice)).join('')}</div><div class="row2">${trToggle()}${readAllBtn(d.lines,d.voice)}</div>${nextBtn()}`}
+function sIntro(c){return `<div class="banner">${scene(c.id,c.level)}</div><div class="doc paper"><span class="eye" style="color:#7A1F2B">${esc(c.intro.kind[tgt()])}</span><h2 lang="${tgt()}">${esc(c.intro.title[tgt()])}</h2>${trOn()?`<p class="nt">${esc(c.intro.title[nat()])}</p>`:''}${c.intro.lines.map(l=>ln(l,trOn(),c)).join('')}</div><p class="small muted">${esc(t('tapHint'))}</p><div class="row2">${trToggle()}${readAllBtn(c.intro.lines)}</div>${nextBtn()}`}
+function sDoc(c,st,s){const d=c.docs[s.i];if(d.scare&&S.spooky&&c.level!=='S'&&!tmp.scared){tmp.scared=1;setTimeout(scare,700)}const who=speakerOf(c,d);return `<div class="doc"><div style="display:flex;gap:.8rem;align-items:center">${who?portrait(who,58):''}<div style="display:flex;flex-direction:column;gap:.2rem"><span class="eye" style="margin:0">${esc(d.kind[tgt()])}${trOn()?' · '+esc(d.kind[nat()]):''}</span><h2 lang="${tgt()}" style="color:var(--acc-t)">${esc(d.title[tgt()])}</h2></div></div>${d.lines.map(l=>ln(l,trOn(),c,d.voice)).join('')}</div><div class="row2">${trToggle()}${readAllBtn(d.lines,d.voice)}</div>${nextBtn()}`}
 function sPreview(c){const w=c.words.slice(0,5);const g=c.grammar[nat()];
  return `<span class="eye">${esc(t('preview'))}</span><p class="muted">${esc(t('previewTxt'))}</p>${w.map((x,i)=>`<div class="wordrow"><button class="w" data-act="word" data-w="${i}" style="font-size:1.1rem;font-weight:700" lang="${tgt()}">${esc(x[tgt()])}</button><span class="muted" lang="${nat()}">${esc(x[nat()])}${ioKnown(x)?' ✓':''}</span></div>`).join('')}
  <div class="card"><b style="color:var(--pet-t)">${esc(g.title)}</b><p class="small" style="margin:.3rem 0 .4rem">${esc(g.text)}</p><table class="g">${g.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>${nextBtn()}`}
@@ -293,6 +319,100 @@ function sQ(c,st,s){const q=c.questions[s.i],k=c.id+':'+s.i,done=!!st.done[k];
 function scare(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const o=document.createElement('div');o.className='scare';o.setAttribute('aria-hidden','true');
  o.innerHTML='<svg viewBox="0 0 200 260" width="60%" style="max-width:260px"><path d="M100 20c-45 0-70 40-70 90v120l18-16 18 16 17-16 17 16 17-16 17 16 18-16 18 16V110c0-50-25-90-70-90z" fill="#EDE3D0" opacity=".92"/><ellipse cx="78" cy="100" rx="11" ry="16" fill="#120C0E"/><ellipse cx="122" cy="100" rx="11" ry="16" fill="#120C0E"/><ellipse cx="100" cy="145" rx="14" ry="20" fill="#120C0E"/></svg>';
  document.body.appendChild(o);setTimeout(()=>o.remove(),1500)}
+// ---------- illustraties (vintage detective-stijl, getekend als SVG) ----------
+const INK='#2A1D21';
+let ARTN=0;
+function grain(id){return `<filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .16  0 0 0 0 .11  0 0 0 0 .12  0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>`}
+function frame(inner,defs,label){const g='gr'+(ARTN++);return `<svg class="art" viewBox="0 0 360 200" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid slice"><defs>${grain(g)}${defs||''}</defs>${inner}<rect width="360" height="200" filter="url(#${g})"/></svg>`}
+const moon=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r+10}" fill="#F3D9A0" opacity=".14" class="glow"/><circle cx="${x}" cy="${y}" r="${r}" fill="#F3E9D8"/><circle cx="${x+r*.35}" cy="${y-r*.2}" r="${r*.22}" fill="#E2D6BE"/>`;
+const stars=n=>Array.from({length:n},(_,i)=>`<circle cx="${(i*67)%350+8}" cy="${(i*41)%70+8}" r="${i%3?1:1.6}" fill="#F3E9D8" opacity=".7" class="${i%4?'':'twinkle'}" style="animation-delay:${i*.37}s"/>`).join('');
+// per zaak een sfeerplaat; level en griezelmodus bepalen hoe eng
+function scene(id,level){const spook=S.spooky&&level!=='S',mild=!S.spooky;const L=CASE_LABEL[id]||id;
+ if(id==='ravensteyn')return frame(`<rect width="360" height="200" fill="url(#rv)"/>${stars(14)}${moon(298,44,20)}
+  <path d="M0 170 Q90 150 180 165 T360 160 V200 H0z" fill="#33252A"/>
+  <g fill="#1E1418"><rect x="70" y="80" width="200" height="90"/><path d="M60 82 L170 30 L280 82z"/><rect x="100" y="45" width="16" height="30"/><rect x="226" y="50" width="16" height="28"/><rect x="150" y="125" width="40" height="45"/></g>
+  <g fill="#3A2A2F">${[90,120,210,240].map(x=>`<rect x="${x}" y="95" width="16" height="22" rx="7"/>`).join('')}${[90,240].map(x=>`<rect x="${x}" y="132" width="16" height="22" rx="7"/>`).join('')}</g>
+  <circle cx="128" cy="143" r="20" fill="#F3C969" opacity=".22" class="flick"/><rect x="120" y="132" width="16" height="22" rx="7" fill="#F3C969" class="flick"/>
+  <path d="M0 200 V176 q10-12 20 0 q10-12 20 0 q10-12 20 0 V200z M300 200 V172 q12-14 24 0 q12-14 24 0 q6-8 12 0 V200z" fill="#140D10"/>`,
+  `<linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B1A2A"/><stop offset=".7" stop-color="#6E2A35"/><stop offset="1" stop-color="#B8913F"/></linearGradient>`,L);
+ if(id==='yogyakarta')return frame(`<rect width="360" height="200" fill="url(#yg)"/>${stars(10)}${moon(60,40,16)}
+  <path d="M40 110 L120 70 L240 70 L320 110 L300 112 L250 88 L110 88 L60 112z" fill="#1E1418"/><rect x="80" y="110" width="200" height="70" fill="#3A2A2F"/>
+  ${[100,150,200,250].map(x=>`<rect x="${x}" y="110" width="6" height="70" fill="#1E1418"/>`).join('')}
+  <g class="sway" style="transform-origin:180px 112px"><rect x="128" y="112" width="104" height="52" fill="#7E611E"/>${Array.from({length:7},(_,i)=>`<path d="M${128+i*15} 112 l15 26 l-15 26" stroke="#F3D9A0" stroke-width="3" fill="none"/>`).join('')}</g>
+  <g class="lantern"><line x1="300" y1="88" x2="300" y2="104" stroke="#1E1418" stroke-width="2"/><rect x="292" y="104" width="16" height="20" rx="4" fill="#F3C969" class="flick"/></g>
+  ${S.spooky?`<g class="float" opacity="${level==='S'?.75:.9}"><path d="M40 160 q0-34 22-34 q22 0 22 34 l-6-5 l-5 6 l-6-6 l-5 6 l-6-6 l-5 6z" fill="#F3E9D8"/><circle cx="55" cy="142" r="3" fill="${INK}"/><circle cx="69" cy="142" r="3" fill="${INK}"/></g>`:''}
+  <rect y="180" width="360" height="20" fill="#140D10"/>`,`<linearGradient id="yg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14202E"/><stop offset="1" stop-color="#3F2E44"/></linearGradient>`,L);
+ if(id==='amsterdam')return frame(`<rect width="360" height="200" fill="url(#am)"/>
+  ${[[10,60,'#7A1F2B'],[70,44,'#1F5560'],[130,56,'#7E611E'],[190,40,'#4A3B3E'],[250,52,'#7A1F2B'],[310,48,'#1F5560']].map(([x,h,c],i)=>`<g><rect x="${x}" y="${h+20}" width="56" height="${140-h}" fill="${c}"/><path d="M${x} ${h+20} h10 v-8 h8 v-10 h20 v10 h8 v8 h10" fill="${c}"/>${[0,1].map(r=>[0,1,2].map(k=>`<rect x="${x+8+k*15}" y="${h+34+r*30}" width="10" height="16" fill="${i===3&&r===0&&k===1?'#F3C969':'#1E1418'}" ${i===3&&r===0&&k===1?'class="flick"':''}/>`).join('')).join('')}</g>`).join('')}
+  <rect y="150" width="360" height="50" fill="#1E3B3F"/>${[0,1,2].map(i=>`<path class="ripple" style="animation-delay:${i*.8}s" d="M${20+i*110} ${165+i*8} q15 -4 30 0 t30 0" stroke="#9CCFD6" stroke-width="2" fill="none" opacity=".6"/>`).join('')}
+  <g transform="translate(250 136)" stroke="${INK}" stroke-width="3" fill="none"><circle cx="0" cy="10" r="9"/><circle cx="34" cy="10" r="9"/><path d="M0 10 l12-16 h14 l8 16 M12 -6 l10 16"/></g>`,`<linearGradient id="am" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D9A0"/><stop offset="1" stop-color="#E9B98B"/></linearGradient>`,L);
+ if(id==='sukamaju')return frame(`<rect width="360" height="200" fill="url(#sk)"/>${moon(300,36,15)}
+  <path d="M0 120 Q90 80 190 110 T360 100 V200 H0z" fill="#1F5560"/><path d="M0 150 Q120 110 240 140 T360 130 V200 H0z" fill="#174348"/>
+  ${Array.from({length:9},(_,i)=>`<path d="M0 ${132+i*8} Q120 ${100+i*8} 240 ${128+i*8} T360 ${118+i*8}" stroke="#2C6E7A" stroke-width="3" fill="none" opacity=".7"/>`).join('')}
+  <g fill="#1E1418"><rect x="40" y="86" width="70" height="40"/><path d="M36 88 l39-22 l39 22z"/><rect x="92" y="60" width="8" height="26"/></g><rect x="56" y="100" width="10" height="12" fill="#F3C969" class="flick"/>
+  <g class="drift" opacity=".5"><ellipse cx="80" cy="150" rx="90" ry="10" fill="#E9DCC0"/><ellipse cx="260" cy="165" rx="110" ry="9" fill="#E9DCC0"/></g>
+  ${spook?`<g class="float slow" opacity=".92"><path d="M230 170 q-2-50 18-58 q20 8 18 58z" fill="#F3E9D8"/><path d="M233 118 q15-20 30 0 l4 40 q-5-10-10 0 q-5-12-10 0 q-6-12-10 0z" fill="#140D10"/>${level==='L'?'':''}</g>`:S.spooky?`<g class="float slow" opacity=".45"><path d="M232 170 q-2-44 16-50 q18 6 16 50z" fill="#F3E9D8"/></g>`:''}`,
+  `<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14202E"/><stop offset="1" stop-color="#4A5A52"/></linearGradient>`,L);
+ if(id==='aalsmeer')return frame(`<rect width="360" height="200" fill="#EDE3D0"/>
+  <path d="M0 70 L60 40 L120 70 L180 40 L240 70 L300 40 L360 70 V200 H0z" fill="#DCEAE9" stroke="${INK}" stroke-width="2"/>
+  ${[60,120,180,240,300].map(x=>`<line x1="${x}" y1="${x%120?40:70}" x2="${x}" y2="200" stroke="${INK}" stroke-width="1.5" opacity=".35"/>`).join('')}
+  <g transform="translate(180 98)"><circle r="38" fill="#FFFCF6" stroke="${INK}" stroke-width="4"/>${Array.from({length:12},(_,i)=>`<circle cx="${Math.sin(i*Math.PI/6)*30}" cy="${-Math.cos(i*Math.PI/6)*30}" r="2.6" fill="${i<4?'#7A1F2B':INK}"/>`).join('')}<line y2="-28" stroke="#7A1F2B" stroke-width="4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/></line><circle r="4" fill="${INK}"/></g>
+  ${[[20,150,'#7A1F2B'],[70,158,'#E2C27A'],[260,152,'#9E2A3A'],[310,160,'#1F5560']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="44" height="30" fill="#7E611E" stroke="${INK}" stroke-width="2"/>${[0,1,2].map(k=>`<g class="sway" style="transform-origin:${x+8+k*14}px ${y}px"><line x1="${x+8+k*14}" y1="${y}" x2="${x+8+k*14}" y2="${y-16}" stroke="#2C6E7A" stroke-width="2"/><ellipse cx="${x+8+k*14}" cy="${y-20}" rx="5" ry="7" fill="${c}"/></g>`).join('')}`).join('')}
+  <g class="drive"><rect x="120" y="160" width="40" height="18" fill="#E2C27A" stroke="${INK}" stroke-width="2"/><rect x="150" y="136" width="4" height="26" fill="${INK}"/><rect x="154" y="156" width="20" height="3" fill="${INK}"/><circle cx="128" cy="182" r="6" fill="${INK}"/><circle cx="152" cy="182" r="6" fill="${INK}"/></g>`,'',L);
+ if(id==='banjarmasin')return frame(`<rect width="360" height="200" fill="url(#bj)"/><circle cx="180" cy="120" r="34" fill="#F3C969" opacity=".85"/>
+  <rect y="120" width="360" height="80" fill="#3F3550"/>${[0,1,2,3].map(i=>`<path class="ripple" style="animation-delay:${i*.6}s" d="M${10+i*90} ${140+i*12} q15 -4 30 0 t30 0" stroke="#F3D9A0" stroke-width="2" fill="none" opacity=".5"/>`).join('')}
+  ${[[10,'#7A1F2B'],[290,'#1F5560']].map(([x,c])=>`<g><rect x="${x}" y="88" width="60" height="34" fill="${c}"/><path d="M${x-6} 90 l36-20 l36 20z" fill="#1E1418"/><rect x="${x+22}" y="100" width="14" height="22" fill="#1E1418"/><rect x="${x-4}" y="122" width="68" height="6" fill="#7E611E"/></g>`).join('')}
+  ${[[90,150,0],[200,166,.7],[140,182,1.4]].map(([x,y,d])=>`<g class="bob" style="animation-delay:${d}s"><path d="M${x} ${y} q35 14 70 0 l-8 8 h-54z" fill="#1E1418"/><circle cx="${x+30}" cy="${y-6}" r="5" fill="#1E1418"/><path d="M${x+22} ${y-2} q8-12 16 0z" fill="#E2C27A"/><circle cx="${x+50}" cy="${y-3}" r="5" fill="#9E2A3A"/><circle cx="${x+58}" cy="${y-4}" r="4" fill="#DDE6CF"/></g>`).join('')}
+  ${spook?`<g class="float"><circle cx="300" cy="44" r="26" fill="#9E2A3A" opacity=".28" class="glow"/><circle cx="300" cy="40" r="11" fill="#E9DCC0"/><path d="M289 36 q11-16 22 0 l2 14 q-4-3-6 0 q-4-4-6 0 q-4-3-6 0 q-3-3-6 0z" fill="#140D10"/><circle cx="296" cy="42" r="1.6" fill="#9E2A3A"/><circle cx="304" cy="42" r="1.6" fill="#9E2A3A"/><path d="M294 52 q6 14 12 0" stroke="#9E2A3A" stroke-width="2" fill="none"/><path d="M296 54 q-4 18 4 30 M304 54 q6 16 0 28" stroke="#C9566A" stroke-width="2" fill="none" opacity=".8"/></g>`:S.spooky?`<circle cx="300" cy="44" r="12" fill="#9E2A3A" opacity=".5" class="glow"/>`:''}`,
+  `<linearGradient id="bj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B1A2A"/><stop offset=".55" stop-color="#9E4A3A"/><stop offset=".6" stop-color="#E2A35A"/></linearGradient>`,L);
+ return ''}
+const CASE_LABEL={};ZAKEN.forEach(c=>CASE_LABEL[c.id]=c.place);
+// ---------- portretjes ----------
+// skin, haar (stijl, kleur), kleding, achtergrond, extra's
+const PEOPLE={
+ Daan:['#F0C9A8','short','#6B4A2B','#1F5560','#E2C27A',{glasses:1}],Sari:['#C98E62','bun','#1E1418','#7A1F2B','#DCEAE9',{}],
+ Eleonora:['#F3D3BE','bun','#D9D2C8','#4A3B3E','#F3D9A0',{earring:1}],Gijs:['#E8B996','cap','#8A8A7A','#4A5A52','#DDE6CF',{beard:1}],Marjolein:['#F3CDB0','curly','#C76B3A','#EFE5D3','#F1DCDC',{}],Bram:['#F0C9A8','side','#E2C27A','#7A1F2B','#DCEAE9',{}],
+ Dimas:['#B97E55','short','#1E1418','#1F5560','#E4DDF1',{}],Wulan:['#C98E62','bun','#1E1418','#7E611E','#F3D9A0',{earring:1}],Hendra:['#B5794F','peci','#1E1418','#4A3B3E','#F1DCDC',{mustache:1}],
+ Ratna:['#C08458','long','#1E1418','#9E2A3A','#EFE5D3',{earring:1}],Femke:['#F6D5BE','pony','#E2C27A','#1E1418','#DCEAE9',{}],Thomas:['#F0C9A8','short','#8A5A3B','#2C6E7A','#F3D9A0',{}],'Van Lier':['#F3D3BE','bald','#D9D2C8','#4A3B3E','#DDE6CF',{glasses:1,mustache:1}],
+ Asep:['#B07650','cap','#1E1418','#7E611E','#DDE6CF',{mustache:1}],Nining:['#B5794F','scarf','#2C6E7A','#2C6E7A','#F3D9A0',{}],Rudi:['#A86F48','short','#1E1418','#9E2A3A','#E4DDF1',{}],
+ Kees:['#F0C9A8','bald','#B0A89C','#1F5560','#F3D9A0',{beard:1}],Ayu:['#C08458','long','#1E1418','#7E611E','#DCEAE9',{}],Sanne:['#F6D5BE','pony','#8A5A3B','#4A5A52','#DDE6CF',{}],Mark:['#E8B996','short','#5A3B2B','#7A1F2B','#EFE5D3',{}],Joost:['#F0C9A8','side','#3A2A2F','#4A3B3E','#F1DCDC',{glasses:1}],
+ 'Acil Imah':['#A86F48','scarf','#7A1F2B','#7A1F2B','#F3D9A0',{}],Imah:['#A86F48','scarf','#7A1F2B','#7A1F2B','#F3D9A0',{}],Utuh:['#9E6640','cap','#1E1418','#1F5560','#DCEAE9',{}],Galuh:['#B5794F','long','#1E1418','#E2C27A','#F1DCDC',{earring:1}],
+ Pieter:['#F0C9A8','curly','#E2C27A','#1F5560','#F3D9A0',{}],Siti:['#B5794F','scarf','#4A5A52','#4A5A52','#F1DCDC',{}]};
+function portrait(name,size){const p=PEOPLE[name];if(!p)return '';const[sk,h,hc,cl,bg,x]=p;const id='pc'+(ARTN++);
+ const hair={short:`<path d="M30 40 q20-24 40 0 q-4-8-20-9 q-16 1-20 9z" fill="${hc}"/>`,side:`<path d="M29 42 q4-26 26-24 q16 2 16 18 q-10-8-30-4 q-8 2-12 10z" fill="${hc}"/>`,
+  bun:`<circle cx="50" cy="17" r="9" fill="${hc}"/><path d="M30 42 q2-24 20-24 q18 0 20 24 q-6-12-20-12 q-14 0-20 12z" fill="${hc}"/>`,
+  long:`<path d="M28 44 q0-28 22-28 q22 0 22 28 v26 q-6 4-10 0 v-26 q-12-10-24 0 v26 q-4 4-10 0z" fill="${hc}"/>`,
+  pony:`<path d="M29 40 q4-24 21-24 q17 0 21 24 q-10-6-21-3 q-11-3-21 3z" fill="${hc}"/><path d="M66 30 q14 6 10 26 q-4-12-10-14z" fill="${hc}"/>`,
+  curly:`${[[34,30],[42,24],[50,22],[58,24],[66,30],[30,40],[70,40]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="7" fill="${hc}"/>`).join('')}`,
+  bald:`<path d="M30 44 q0-6 4-8 M70 44 q0-6-4-8" stroke="${hc}" stroke-width="5" fill="none"/>`,
+  cap:`<path d="M30 36 q20-22 40 0z" fill="${hc==='#1E1418'?'#4A3B3E':hc}"/><rect x="28" y="34" width="44" height="5" rx="2" fill="${INK}"/>`,
+  peci:`<path d="M33 22 h34 v14 h-34z" fill="#1E1418"/><path d="M33 22 q17-6 34 0" fill="#1E1418"/>`,
+  scarf:`<path d="M26 46 q0-32 24-32 q24 0 24 32 q2 22-6 34 h-36 q-8-12-6-34z" fill="${hc}"/>`}[h]||'';
+ const face=`<ellipse cx="50" cy="46" rx="18" ry="21" fill="${sk}" stroke="${INK}" stroke-width="1.5"/>`;
+ const scarfFront=h==='scarf'?`<path d="M32 50 q0-26 18-26 q18 0 18 26 q0 8-3 10 q-2-24-15-24 q-13 0-15 24 q-3-2-3-10z" fill="${hc}"/>`:'';
+ const feat=`<circle cx="43" cy="46" r="2" fill="${INK}"/><circle cx="57" cy="46" r="2" fill="${INK}"/><path d="M40 40 q3-2 6 0 M54 40 q3-2 6 0" stroke="${INK}" stroke-width="1.4" fill="none"/><path d="M45 57 q5 3 10 0" stroke="${INK}" stroke-width="1.6" fill="none"/>`
+  +(x.glasses?`<g stroke="${INK}" stroke-width="1.5" fill="none"><circle cx="43" cy="46" r="5"/><circle cx="57" cy="46" r="5"/><path d="M48 46 h4"/></g>`:'')
+  +(x.mustache?`<path d="M42 53 q8-4 16 0 q-8 3-16 0z" fill="${hc==='#D9D2C8'||hc==='#B0A89C'?'#B0A89C':INK}"/>`:'')
+  +(x.beard?`<path d="M33 52 q2 18 17 18 q15 0 17-18 q-4 10-17 10 q-13 0-17-10z" fill="${hc==='#8A8A7A'||hc==='#B0A89C'?hc:INK}" opacity=".9"/>`:'')
+  +(x.earring?`<circle cx="32" cy="54" r="2.2" fill="#E2C27A"/><circle cx="68" cy="54" r="2.2" fill="#E2C27A"/>`:'');
+ return `<svg class="pt" viewBox="0 0 100 100" width="${size||56}" height="${size||56}" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="48"/></clipPath></defs><g clip-path="url(#${id})"><rect width="100" height="100" fill="${bg}"/><path d="M14 100 q4-28 36-30 q32 2 36 30z" fill="${cl}" stroke="${INK}" stroke-width="1.5"/><rect x="44" y="60" width="12" height="10" fill="${sk}"/>${h==='long'||h==='scarf'?hair:''}${face}${h!=='long'&&h!=='scarf'?hair:''}${scarfFront}${feat}</g><circle cx="50" cy="50" r="48" fill="none" stroke="${INK}" stroke-width="3"/></svg>`}
+function speakerOf(c,d){const ns=Object.keys(PEOPLE).sort((a,b)=>b.length-a.length);const tt=d.title.nl+' '+d.title.id;
+ if(/Lestari/.test(tt))return 'Sari';if(/De Wit/.test(tt))return 'Daan';if(/Ravensteyn/.test(tt))return 'Eleonora';return ns.find(n=>tt.includes(n))||''}
+// ---------- titelplaat met het speurdersduo ----------
+function duo(){return `<svg class="art hero" viewBox="0 0 360 210" role="img" aria-label="Detective Daan de Wit en detective Sari Lestari"><defs>${grain('gd')}<radialGradient id="lamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#F3C969" stop-opacity=".55"/><stop offset="1" stop-color="#F3C969" stop-opacity="0"/></radialGradient></defs>
+ <rect width="360" height="210" fill="#1E1418"/>${stars(12)}${moon(320,34,12)}<path d="M0 210 V176 h22 v-14 h16 v14 h20 v-24 l12-10 l12 10 v24 h18 v8 H0z M262 210 V170 h18 v-20 h20 v20 h14 v-12 l10-8 l10 8 v12 h26 V210z" fill="#2A1D21"/><path d="M180 30 L80 210 H280z" fill="url(#lamp)" class="flick slow"/>
+ <rect x="176" y="20" width="8" height="190" fill="#3A2A2F"/><path d="M164 22 h32 l-6 12 h-20z" fill="#7E611E"/><circle cx="180" cy="36" r="5" fill="#F3C969" class="flick"/>
+ <g transform="translate(70 70)"><path d="M10 140 q0-60 40-66 q40 6 40 66z" fill="#1F5560" stroke="${INK}" stroke-width="2"/><path d="M28 80 l22 20 l22-20 l-6 60 h-32z" fill="#174348"/><g transform="translate(12 0) scale(.76)">${portraitBody('Daan')}</g><g transform="translate(0 -22)"><path d="M14 46 q36-30 72 0 l-6 4 q-30-18-60 0z" fill="#4A3B3E" stroke="${INK}" stroke-width="2"/><rect x="34" y="20" width="32" height="20" rx="4" fill="#4A3B3E" stroke="${INK}" stroke-width="2"/><rect x="34" y="34" width="32" height="5" fill="#7A1F2B"/></g></g>
+ <g transform="translate(200 76)"><path d="M10 134 q0-56 40-62 q40 6 40 62z" fill="#7A1F2B" stroke="${INK}" stroke-width="2"/><g transform="translate(12 -2) scale(.76)">${portraitBody('Sari')}</g>
+  <g class="glint"><circle cx="96" cy="78" r="14" fill="#DCEAE9" fill-opacity=".35" stroke="#E2C27A" stroke-width="4"/><line x1="86" y1="88" x2="72" y2="104" stroke="#E2C27A" stroke-width="5" stroke-linecap="round"/><path d="M90 72 l6 -4" stroke="#fff" stroke-width="2" class="twinkle"/></g></g>
+ <rect width="360" height="210" filter="url(#gd)"/></svg>`}
+function portraitBody(n){return portrait(n,100).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}
+// ---------- feestmoment ----------
+function celebrate(stars){return `<div class="party" aria-hidden="true">${Array.from({length:18},(_,i)=>`<i style="left:${(i*53)%100}%;animation-delay:${(i%6)*.12}s;background:${['#7A1F2B','#E2C27A','#1F5560','#F3D9A0'][i%4]};transform:rotate(${i*37}deg)"></i>`).join('')}</div>
+ <div class="stamp" aria-hidden="true">${esc(t('solved').toUpperCase())}</div>`}
+const taart=`<svg viewBox="0 0 40 40" width="70%" height="70%" aria-hidden="true"><path d="M6 22 h28 v12 h-28z" fill="#F3D9A0" stroke="${INK}" stroke-width="2"/><path d="M6 22 q14-14 28 0z" fill="#F1DCDC" stroke="${INK}" stroke-width="2"/><circle cx="20" cy="12" r="3" fill="#9E2A3A"/></svg>`;
+const kainIco=`<svg viewBox="0 0 40 40" width="72%" height="72%" aria-hidden="true"><rect x="6" y="8" width="28" height="24" fill="#7E611E" stroke="${INK}" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M${8+i*7} 8 l7 12 l-7 12" stroke="#F3D9A0" stroke-width="2" fill="none"/>`).join('')}</svg>`;
+
 // ---------- medailles ----------
 const MEDALS=[
  {id:'first',sym:'1',n:{nl:'Eerste zaak',id:'Kasus pertama'},d:{nl:'Los je eerste zaak op.',id:'Selesaikan kasus pertama Anda.'},ok:()=>solvedList().length>=1},
@@ -320,7 +440,7 @@ function listen(c){const iv=c.interview,q=iv.qa[tmp.iv].q[tgt()];if(!srOK())retu
  rec.onend=()=>{if(tmp.listening){tmp.listening=false;if(!got)toast(t('noHear'));render()}};
  try{rec.start();tmp.listening=true;render();const r0=rec;setTimeout(()=>{if(rec===r0&&tmp.listening){try{rec.stop()}catch(e){}}},8000)}catch(e){tmp.srOff=true;render()}}
 function sInterview(c,st){const iv=c.interview,pick=tmp.iv;
- const head=`<span class="eye">${esc(t('interview'))}</span><div class="card" style="display:flex;gap:.8rem;align-items:center"><div aria-hidden="true" style="width:3.2rem;height:3.2rem;border-radius:50%;background:#7A1F2B;border:3px solid #B8913F;color:#F3E9D8;display:flex;align-items:center;justify-content:center;font-family:Limelight,Georgia,serif;font-size:1.4rem">${esc(iv.who[0])}</div><div><b class="disp" style="font-size:1.25rem">${esc(iv.who)}</b><p class="small muted">${esc(iv.role[tgt()])}</p></div></div>`;
+ const head=`<span class="eye">${esc(t('interview'))}</span><div class="card" style="display:flex;gap:.8rem;align-items:center">${portrait(iv.who,64)||`<div aria-hidden="true" style="width:3.2rem;height:3.2rem;border-radius:50%;background:#7A1F2B"></div>`}<div><b class="disp" style="font-size:1.25rem">${esc(iv.who)}</b><p class="small muted">${esc(iv.role[tgt()])}</p></div></div>`;
  const list=`<span class="eye" style="color:var(--pet-t)">${esc(t('choose'))}</span><div class="opts">${iv.qa.map((x,i)=>`<button class="opt ${pick===i?'ok':''}" data-act="iv" data-i="${i}" aria-pressed="${pick===i}" lang="${tgt()}"><span>${esc(x.q[tgt()])}</span>${trOn()?`<span class="nt" lang="${nat()}">${esc(x.q[nat()])}</span>`:''}</button>`).join('')}</div>`;
  let body='';
  if(pick!==undefined){const qa=iv.qa[pick];
@@ -340,12 +460,12 @@ function sPuzzle(c,st){const {p,n,col}=pz(c);const b=st.board;const obj=p.pieces
  const first={};for(let r=0;r<n;r++)for(let q=0;q<n;q++){const k=p.rooms[r][q];if(!first[k])first[k]=r+','+q}
  let cells='';for(let r=0;r<n;r++)for(let q=0;q<n;q++){const key=r+','+q,v=b[key],rk=p.rooms[r][q];const pc=v&&v!=='x'?p.pieces.find(x=>x.k===v):null;
   const shade=!pc&&(occR.has(r)||occC.has(q));const lab=first[rk]===key?`<span class="rl">${esc(p.roomNames[rk][tgt()])}</span>`:'';
-  const inner=pc?`<span class="tok${pc.object?' obj':''}">${esc(pc.sym)}</span>`:v==='x'?'<span class="x">×</span>':'';
+  const inner=pc?`<span class="tok${pc.object?' obj':''}">${pc.object?(c.id==='oefenzaak'?taart:kainIco):(portrait(pc.name.nl,64)||esc(pc.sym))}</span>`:v==='x'?'<span class="x">×</span>':'';
   const al=`${p.roomNames[rk][nat()]}, ${r+1}${String.fromCharCode(65+q)}${pc?': '+pc.name[nat()]:''}`;
   cells+=`<button class="cell${shade?' shade':''}" style="background:${col(rk)}" data-act="cell" data-k="${key}" aria-label="${esc(al)}">${lab}${inner}</button>`}
  const sel=tmp.sel||p.pieces[0].k;
  const placed=k=>Object.values(b).includes(k);
- const chips=p.pieces.map(x=>`<button class="pc${placed(x.k)?' done':''}" data-act="sel" data-k="${x.k}" aria-pressed="${sel===x.k}">${esc(x.sym)} · ${esc(x.object?x.name[tgt()]:x.name.nl)}</button>`).join('')+`<button class="pc" data-act="sel" data-k="x" aria-pressed="${sel==='x'}">× ${esc(t('cross'))}</button>`;
+ const chips=p.pieces.map(x=>`<button class="pc${placed(x.k)?' done':''}" data-act="sel" data-k="${x.k}" aria-pressed="${sel===x.k}"><span class="mini">${x.object?(c.id==='oefenzaak'?taart:kainIco):(portrait(x.name.nl,24)||esc(x.sym))}</span>${esc(x.object?x.name[tgt()]:x.name.nl)}</button>`).join('')+`<button class="pc" data-act="sel" data-k="x" aria-pressed="${sel==='x'}">× ${esc(t('cross'))}</button>`;
  const clues=Object.keys(p.clues).filter(k=>st.clues.includes(k)).map(k=>`<div>${ln(p.clues[k])}</div>`).join('');
  if(tmp.who!==undefined||st.boardOk){const sus=p.pieces.filter(x=>!x.object);const w=tmp.whoWrong||[];
   return `<span class="eye">${esc(t('solve'))}</span><div class="board" style="grid-template-columns:repeat(${n},1fr)">${cells}</div><p role="status" style="font-weight:700;color:var(--pet-t)">${esc(t('boardOk'))}</p><div class="line"><span class="disp" style="font-size:1.4rem" lang="${tgt()}">${esc(p.who[tgt()])}</span>${trOn()?`<span class="nt">${esc(p.who[nat()])}</span>`:''}</div><div class="opts">${sus.map(x=>`<button class="opt ${w.includes(x.k)?'no':''}" data-act="who" data-k="${x.k}">${esc(x.name.nl)}</button>`).join('')}</div>${w.length?`<p role="status" style="color:var(--acc-t);font-weight:600">${esc(t('wrong'))}</p>`:''}`}
@@ -357,8 +477,8 @@ function sPuzzle(c,st){const {p,n,col}=pz(c);const b=st.board;const obj=p.pieces
 // Sterren in halve punten: 2 of meer fouten kost 1 ster, 5 of meer nog 1, elke hint een halve. Onthullen: hoogstens 2.
 function starsOf(st){let h=6;if(st.errors>=2)h-=2;if(st.errors>=5)h-=2;h-=st.hints;let s=Math.max(1,Math.floor(h/2));if(st.skipped)s=Math.min(s,2);return s}
 function sOutro(c,st){const o=c.outro;const min=Math.max(1,Math.round(st.ms/60000));
- return `<div class="doc paper"><span class="eye" style="color:#7A1F2B">${esc(c.intro.kind[tgt()])}</span><h2 lang="${tgt()}">${esc(o.title[tgt()])}</h2>${o.lines.map(l=>ln(l,undefined,c)).join('')}</div>
- <div class="card" style="text-align:center"><div class="stars" aria-label="${st.stars} ${esc(t('stars'))}">${'★'.repeat(st.stars)}${'☆'.repeat(3-st.stars)}</div><p class="small muted">${st.errors} ${esc(t('errors'))} · ${st.hints} ${esc(t('hints'))} · ${min} ${esc(t('minutes'))}</p><p style="margin-top:.4rem"><b>${c.words.length}</b> ${esc(t('newWords'))}</p></div>
+ return `<div class="banner partyWrap">${scene(c.id,c.level)}${celebrate(st.stars)}</div><div class="doc paper"><span class="eye" style="color:#7A1F2B">${esc(c.intro.kind[tgt()])}</span><h2 lang="${tgt()}">${esc(o.title[tgt()])}</h2>${o.lines.map(l=>ln(l,undefined,c)).join('')}</div>
+ <div class="card" style="text-align:center"><div class="stars drop" aria-label="${st.stars} ${esc(t('stars'))}">${[0,1,2].map(i=>`<span style="animation-delay:${.5+i*.25}s">${i<st.stars?'★':'☆'}</span>`).join('')}</div><p class="small muted">${st.errors} ${esc(t('errors'))} · ${st.hints} ${esc(t('hints'))} · ${min} ${esc(t('minutes'))}</p><p style="margin-top:.4rem"><b>${c.words.length}</b> ${esc(t('newWords'))}</p></div>
  <button class="btn" data-act="home">${esc(t('home'))}</button>`}
 function notebook(){const c=ZAKEN[view.i],st=cs(c.id),p=c.puzzle;const list=Object.keys(p.clues).filter(k=>st.clues.includes(k));
  return topBar(t('notebook'),c.place,'back')+`<div class="card clues">${list.length?list.map(k=>`<div>${ln(p.clues[k])}</div>`).join(''):esc(t('noClues'))}</div>`}
@@ -403,7 +523,7 @@ const TUT={id:'oefenzaak',level:'S',country:'NL',words:[],puzzle:{rooms:['KKT','
 const TUTQ={q:{nl:'Waar zag de tuinman licht?',id:'Di mana tukang kebun melihat lampu?'},opts:{nl:['in de keuken','in de bibliotheek'],id:['di dapur','di perpustakaan']},a:1,clue:{nl:'Er brandde licht in de bibliotheek.',id:'Lampu di perpustakaan menyala.'}};
 function tutorial(){const k=view.t||0,dots=`<div class="prog" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`;
  const head=`<div class="top"><span class="eye" style="flex:1">Zaak·Kasus</span>${k<4?`<button class="btn soft" data-act="tutskip" style="width:auto;min-height:2.75rem">${esc(t('skip'))}</button>`:''}</div>`+dots;
- if(k===0)return head+`<h1 style="font-size:2.2rem">${esc(t('tutW'))}</h1><p>${esc(t('tutW2'))}</p><div class="seg" role="group" aria-label="${esc(t('dir'))}"><button data-act="dir" data-v="nl" aria-pressed="${S.dir==='nl'}" lang="nl">Ik leer Indonesisch</button><button data-act="dir" data-v="id" aria-pressed="${S.dir==='id'}" lang="id">Saya belajar bahasa Belanda</button></div>${nextBtn()}`;
+ if(k===0)return head+`<div class="heroWrap">${duo()}</div><h1 style="font-size:2.2rem">${esc(t('tutW'))}</h1><p>${esc(t('tutW2'))}</p><div class="seg" role="group" aria-label="${esc(t('dir'))}"><button data-act="dir" data-v="nl" aria-pressed="${S.dir==='nl'}" lang="nl">Ik leer Indonesisch</button><button data-act="dir" data-v="id" aria-pressed="${S.dir==='id'}" lang="id">Saya belajar bahasa Belanda</button></div>${nextBtn()}`;
  if(k===1)return head+`<span class="eye">${esc(t('tutR'))}</span><p>${esc(t('tutR2'))}</p><div class="doc">${ln(ZAKEN[0].docs[1].lines[3],true,ZAKEN[0],ZAKEN[0].docs[1].voice)}</div>${nextBtn()}`;
  if(k===2){const q=TUTQ,ok=tmp.tq===q.a;return head+`<span class="eye">${esc(t('tutQ'))}</span><p>${esc(t('tutQ2'))}</p><div class="line"><span class="disp" style="font-size:1.4rem" lang="${tgt()}">${esc(q.q[tgt()])}</span><span class="nt">${esc(q.q[nat()])}</span></div><div class="opts">${q.opts[tgt()].map((x,i)=>`<button class="opt ${ok&&i===q.a?'ok':tmp.tq===i?'no':''}" data-act="tq" data-i="${i}" ${ok?'disabled':''}>${esc(x)}</button>`).join('')}</div>${ok?`<div class="fb good" role="status"><b>${esc(t('goodClue'))}</b><div class="note">${ln(q.clue,true)}</div></div>${nextBtn()}`:tmp.tq!==undefined?`<p role="status" style="color:var(--acc-t);font-weight:600">${esc(t('wrong'))}</p>`:''}`}
  if(k===3){const st=cs(TUT.id);st.clues=['V1','V2','V3'];return head+`<span class="eye">${esc(t('tutP'))}</span><p class="small">${esc(t('tutP2'))}</p>`+sPuzzle(TUT,st)}

@@ -1,5 +1,5 @@
 // Zaak·Kasus · offline-cache. Eigen naam, zodat andere apps op jmblom73.github.io niet geraakt worden.
-const P='zaak-kasus-',V=P+'ae443ba8';
+const P='zaak-kasus-',V=P+'6ef59b95';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
 const LATER=['tutorial-nl.mp4','tutorial-id.mp4'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>c.addAll(LATER).catch(()=>{}))));self.skipWaiting()});
