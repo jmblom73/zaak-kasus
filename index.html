@@ -100,6 +100,11 @@ select{font:inherit;color:var(--ink);background:var(--pale);border:1px solid var
 .scare{position:fixed;inset:0;background:rgba(10,6,7,.94);display:flex;align-items:center;justify-content:center;z-index:20;animation:boo 1.5s ease-out forwards}
 @keyframes boo{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.05)}70%{opacity:1}100%{opacity:0}}
 body[data-spook="1"]{--bg:#120C0E;--ink:#F3E9D8;--soft:#D9CBB6;--card:#1E1418;--line:#3E2E33;--pale:#2A1D21;--acc:#9E2A3A;--acc-t:#EFA3AF;--on-acc:#FFF7EC;--brass-t:#E2C27A;--pet:#2C6E7A;--pet-t:#9CCFD6;--ok:#1E3B3F;--ok-t:#CFEDEF;--bad:#4A2229;--bad-t:#F4C2CA;background:var(--bg);color:var(--ink)}
+.medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.medal{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.2rem;padding:.7rem .4rem;border:1px dashed var(--line);border-radius:.9rem;color:var(--soft);font-size:.85rem}
+.medal .ms{width:2.6rem;height:2.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pale);font-weight:700;font-size:1.1rem}
+.medal.got{border:1px solid #B8913F;background:var(--card);color:var(--ink)}.medal.got .ms{background:#B8913F;color:#1E1418}
+.medal .small{font-size:.72rem;line-height:1.3}
 :focus-visible{outline:3px solid #B8913F;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -111,12 +116,6 @@ body[data-spook="1"]{--bg:#120C0E;--ink:#F3E9D8;--soft:#D9CBB6;--card:#1E1418;--
 "use strict";
 const ZAKEN = JSON.parse(document.getElementById('zaken').textContent);
 const KEY = 'zaak-kasus:v1';
-const LATER_UNUSED = [
- {country:'ID',level:'S',place:'Yogyakarta',title:{nl:'De verdwenen batikdoek',id:'Kain batik yang hilang'}},
- {country:'NL',level:'G',place:'Amsterdam',title:{nl:'Het grachtenpand',id:'Rumah di tepi kanal'}},
- {country:'ID',level:'G',place:'Jawa',title:{nl:'De theeplantage',id:'Perkebunan teh'}},
- {country:'NL',level:'L',place:'Aalsmeer',title:{nl:'De bloemenveiling',id:'Lelang bunga'}},
- {country:'ID',level:'L',place:'Banjarmasin',title:{nl:'De drijvende markt',id:'Pasar terapung'}}];
 const LVL = {S:{nl:'Starter',id:'Starter'},G:{nl:'Gevorderd',id:'Gevorderd'},L:{nl:'Lanjut',id:'Lanjut'}};
 // Teksten van de app zelf, in de moedertaal van de speler.
 const T = {
@@ -181,12 +180,21 @@ const T = {
  restored:{nl:'Teruggezet.',id:'Sudah dipulihkan.'}, badFile:{nl:'Dit bestand kan ik niet lezen.',id:'File ini tidak bisa dibaca.'},
  noVoice:{nl:'Er is geen Indonesische stem op dit toestel. Installeer die via Instellingen > Systeem > Talen > Tekst-naar-spraak.',id:'Tidak ada suara bahasa Belanda di perangkat ini. Pasang suara itu di pengaturan teks-ke-ucapan ponsel Anda.'},
  noTTS:{nl:'Voorlezen werkt niet in deze browser.',id:'Fitur membaca tidak berfungsi di browser ini.'},
+ medals:{nl:'Medailles',id:'Medali'}, newMedal:{nl:'Nieuwe medaille',id:'Medali baru'}, totalTime:{nl:'Totale speeltijd',id:'Total waktu bermain'},
+ tutorial:{nl:'Uitleg opnieuw',id:'Lihat panduan lagi'}, video:{nl:'Bekijk het filmpje',id:'Tonton videonya'},
+ tutW:{nl:'Welkom, detective!',id:'Selamat datang, Detektif!'},
+ tutW2:{nl:'In Zaak·Kasus los je misdaden op en leer je onderweg een taal. Deze oefenzaak duurt drie minuten. Kies eerst wat je leert.',id:'Di Zaak·Kasus Anda memecahkan kasus sambil belajar bahasa. Kasus latihan ini butuh tiga menit. Pilih dulu bahasa yang Anda pelajari.'},
+ tutR:{nl:'1 · Lezen',id:'1 · Membaca'}, tutR2:{nl:'Elke zaak heeft teksten in de taal die je leert. Tik op een onderstreept woord: je ziet de vertaling en kunt het woord laten voorlezen.',id:'Setiap kasus punya teks dalam bahasa yang Anda pelajari. Ketuk kata yang bergaris bawah: Anda melihat terjemahannya dan bisa mendengarnya.'},
+ tutQ:{nl:'2 · Vragen',id:'2 · Pertanyaan'}, tutQ2:{nl:'Na elk document beantwoord je vragen. Een goed antwoord geeft vaak een aanwijzing voor de puzzel.',id:'Setelah setiap dokumen, Anda menjawab pertanyaan. Jawaban yang benar sering memberi petunjuk untuk teka-teki.'},
+ tutP:{nl:'3 · De ontknoping',id:'3 · Pengungkapan'}, tutP2:{nl:'Zet iedereen op het bord. Gebruik de verklaringen hieronder.',id:'Letakkan semua tokoh di papan. Gunakan pernyataan di bawah.'},
+ tutD:{nl:'Je bent klaar voor je eerste zaak!',id:'Anda siap untuk kasus pertama!'}, tutD2:{nl:'Tip: in elke zaak kun je ook een verdachte ondervragen met je stem.',id:'Tips: di setiap kasus Anda juga bisa menginterogasi tersangka dengan suara.'},
+ skip:{nl:'Overslaan',id:'Lewati'}, startCase:{nl:'Naar de zaken',id:'Ke daftar kasus'},
  tapHint:{nl:'Tik op een onderstreept woord voor uitleg.',id:'Ketuk kata yang bergaris bawah untuk penjelasan.'}
 };
 let S = load(), storeOK = true, view = {screen:'home'}, tmp = {};
 function blank(){return {dir:(navigator.language||'').toLowerCase().startsWith('id')?'id':'nl',show:'both',spooky:true,theme:'auto',big:false,rate:1,voices:true,cases:{},words:{}}}
 function load(){try{const r=localStorage.getItem(KEY);return Object.assign(blank(),r?JSON.parse(r):{})}catch(e){storeOK=false;return blank()}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(storeOK){storeOK=false;toast(t('noStore'))}}}
+function save(){try{checkMedals();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(storeOK){storeOK=false;toast(t('noStore'))}}}
 const nat=()=>S.dir, tgt=()=>S.dir==='nl'?'id':'nl';
 const t=k=>(T[k]||{})[nat()]||k;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -241,13 +249,13 @@ function hush(){sayTok++;if(HAS_TTS)try{speechSynthesis.cancel()}catch(e){}}
 if(HAS_TTS)try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}
 function topBar(title,sub,backTo){return `<div class="top"><button class="ico" data-act="${backTo||'home'}" aria-label="${esc(t('back'))}">${icoBack}</button><div style="display:flex;flex-direction:column;flex:1;min-width:0">${sub?`<span class="eye">${esc(sub)}</span>`:''}<span class="disp" style="font-size:1.3rem">${esc(title)}</span></div></div>`}
 // ---------- schermen ----------
-function render(){applyLook();const cc=curCase();document.body.dataset.spook=cc&&cc.tone==='griezel'&&S.spooky?'1':'';LINES=[];const f={home,caseView,dossier,settings,notebook,words:wordsView}[view.screen]||home;app.innerHTML=f()+wordSheet();bind()}
+function render(){applyLook();const cc=curCase();document.body.dataset.spook=cc&&cc.tone==='griezel'&&S.spooky?'1':'';LINES=[];const f={home,caseView,dossier,settings,notebook,words:wordsView,tutorial,video:videoView}[view.screen]||home;app.innerHTML=f()+wordSheet();bind()}
 function readAllBtn(lines,voice){if(!HAS_TTS)return '';const id='L'+(LINES.push({all:lines.map(l=>l[tgt()]),voice})-1);return `<button class="btn soft" data-act="say" data-l="${id}" style="min-height:2.75rem;font-size:.9rem">${icoSpk} ${esc(t('readAll'))}</button>`}
 function home(){
  const z=ZAKEN.map((c,i)=>{const st=S.cases[c.id];const lab=`${c.country} · ${LVL[c.level][nat()]}`;
   const right=st&&st.solved?`<span style="color:var(--brass-t);font-weight:700">${'★'.repeat(st.stars)}${'☆'.repeat(3-st.stars)} · ${esc(t('solved'))}</span>`:st&&st.step>0?`<span class="small" style="color:var(--acc-t);font-weight:700">${esc(t('cont'))}</span>`:'';
   const sp=c.tone==='griezel';return `<button class="case${sp?' dark':''}" data-act="open" data-i="${i}"><span class="k">${i+1} · ${esc(lab.toUpperCase())}</span><span class="n">${esc(c.place)}</span><span class="small muted">${esc(c.title[nat()])}</span>${right}</button>`}).join('');
- const l=[].map(c=>`<div class="case off${c.country==='ID'?' dark':''}" aria-disabled="true"><span class="k">${esc((c.country+' · '+LVL[c.level][nat()]).toUpperCase())}</span><span class="n">${esc(c.place)}</span><span class="small">${esc(c.title[nat()])} · ${esc(t('soon'))}</span></div>`).join('');
+ const l='';
  const solvedN=Object.values(S.cases).filter(x=>x.solved).length;
  return `<div style="display:flex;flex-direction:column;gap:.25rem"><span class="eye">Detective-taalapp · NL ⇄ ID</span><h1>Zaak·Kasus</h1><p class="muted">${esc(t('tag'))}</p></div>
  <div class="seg" role="group" aria-label="${esc(t('dir'))}"><button data-act="dir" data-v="nl" aria-pressed="${S.dir==='nl'}" lang="nl">Ik leer Indonesisch</button><button data-act="dir" data-v="id" aria-pressed="${S.dir==='id'}" lang="id">Saya belajar bahasa Belanda</button></div>
@@ -285,6 +293,19 @@ function sQ(c,st,s){const q=c.questions[s.i],k=c.id+':'+s.i,done=!!st.done[k];
 function scare(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const o=document.createElement('div');o.className='scare';o.setAttribute('aria-hidden','true');
  o.innerHTML='<svg viewBox="0 0 200 260" width="60%" style="max-width:260px"><path d="M100 20c-45 0-70 40-70 90v120l18-16 18 16 17-16 17 16 17-16 17 16 18-16 18 16V110c0-50-25-90-70-90z" fill="#EDE3D0" opacity=".92"/><ellipse cx="78" cy="100" rx="11" ry="16" fill="#120C0E"/><ellipse cx="122" cy="100" rx="11" ry="16" fill="#120C0E"/><ellipse cx="100" cy="145" rx="14" ry="20" fill="#120C0E"/></svg>';
  document.body.appendChild(o);setTimeout(()=>o.remove(),1500)}
+// ---------- medailles ----------
+const MEDALS=[
+ {id:'first',sym:'1',n:{nl:'Eerste zaak',id:'Kasus pertama'},d:{nl:'Los je eerste zaak op.',id:'Selesaikan kasus pertama Anda.'},ok:()=>solvedList().length>=1},
+ {id:'three',sym:'★',n:{nl:'Drie sterren',id:'Tiga bintang'},d:{nl:'Haal drie sterren in een zaak.',id:'Dapatkan tiga bintang dalam satu kasus.'},ok:()=>solvedList().some(x=>x.st.stars===3)},
+ {id:'nohint',sym:'✓',n:{nl:'Zonder hulp',id:'Tanpa bantuan'},d:{nl:'Los een puzzel op zonder hint.',id:'Selesaikan teka-teki tanpa bantuan.'},ok:()=>solvedList().some(x=>!x.st.hints&&!x.st.skipped)},
+ {id:'two',sym:'⇄',n:{nl:'Twee landen',id:'Dua negara'},d:{nl:'Los een zaak op in Nederland en een in Indonesië.',id:'Selesaikan kasus di Belanda dan di Indonesia.'},ok:()=>['NL','ID'].every(k=>solvedList().some(x=>x.c.country===k))},
+ {id:'brave',sym:'☾',n:{nl:'Niet bang',id:'Tidak takut'},d:{nl:'Los alle griezelzaken op met de griezelmodus aan.',id:'Selesaikan semua kasus seram dengan mode seram aktif.'},ok:()=>ZAKEN.filter(c=>c.tone==='griezel').every(c=>{const x=S.cases[c.id];return x&&x.solved&&x.spk})},
+ {id:'w50',sym:'50',n:{nl:'50 woorden',id:'50 kata'},d:{nl:'Verzamel 50 woorden in je woordenlijst.',id:'Kumpulkan 50 kata di daftar kata Anda.'},ok:()=>wordCount()>=50},
+ {id:'master',sym:'●',n:{nl:'Woordenmeester',id:'Ahli kosakata'},d:{nl:'Ken 20 woorden heel goed (●●●).',id:'Kuasai 20 kata dengan sangat baik (●●●).'},ok:()=>Object.values(S.words||{}).filter(w=>w.box>=3).length>=20},
+ {id:'voice',sym:'♪',n:{nl:'Goede uitspraak',id:'Pelafalan bagus'},d:{nl:'Krijg vijf keer Goed in het spreekverhoor.',id:'Dapatkan lima kali Bagus dalam interogasi.'},ok:()=>((S.stats||{}).good||0)>=5},
+ {id:'all',sym:'◆',n:{nl:'Verzamelaar ontmaskerd',id:'Sang Kolektor terbongkar'},d:{nl:'Los alle zes zaken op.',id:'Selesaikan keenam kasus.'},ok:()=>solvedList().length>=ZAKEN.length}];
+function solvedList(){return ZAKEN.map(c=>({c,st:S.cases[c.id]})).filter(x=>x.st&&x.st.solved)}
+function checkMedals(){S.medals=S.medals||[];MEDALS.forEach(m=>{if(!S.medals.includes(m.id)&&m.ok()){S.medals.push(m.id);toast(t('newMedal')+': '+m.n[nat()])}})}
 // ---------- spreekverhoor ----------
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 const norm=x=>x.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
@@ -294,7 +315,7 @@ const srOK=()=>!!SRC&&navigator.onLine!==false&&!tmp.srOff;
 function listen(c){const iv=c.interview,q=iv.qa[tmp.iv].q[tgt()];if(!srOK())return;try{if(rec)rec.abort()}catch(e){}
  rec=new SRC();rec.lang=tgt()==='id'?'id-ID':'nl-NL';rec.interimResults=false;rec.maxAlternatives=3;let got=false;
  rec.onresult=e=>{got=true;const alts=[...e.results[0]].map(r=>r.transcript);let best=alts[0]||'',bs=0;alts.forEach(x=>{const v=sim(x,q);if(v>bs){bs=v;best=x}});
-  tmp.heard=best;tmp.score=bs>=.8?'good':bs>=.55?'almost':'again';if(tmp.score!=='again')tmp.answered=true;tmp.listening=false;render();if(tmp.answered)say([iv.qa[tmp.iv].a[tgt()]],iv.voice)};
+  tmp.heard=best;tmp.score=bs>=.8?'good':bs>=.55?'almost':'again';if(tmp.score==='good'){S.stats=S.stats||{};S.stats.good=(S.stats.good||0)+1;save()}if(tmp.score!=='again')tmp.answered=true;tmp.listening=false;render();if(tmp.answered)say([iv.qa[tmp.iv].a[tgt()]],iv.voice)};
  rec.onerror=e=>{tmp.listening=false;if(['not-allowed','service-not-allowed','network','audio-capture','language-not-supported'].includes(e.error)){tmp.srOff=true;if(e.error==='not-allowed')toast(t('micDenied'))}else if(e.error==='no-speech')toast(t('noHear'));render()};
  rec.onend=()=>{if(tmp.listening){tmp.listening=false;if(!got)toast(t('noHear'));render()}};
  try{rec.start();tmp.listening=true;render();const r0=rec;setTimeout(()=>{if(rec===r0&&tmp.listening){try{rec.stop()}catch(e){}}},8000)}catch(e){tmp.srOff=true;render()}}
@@ -341,8 +362,9 @@ function sOutro(c,st){const o=c.outro;const min=Math.max(1,Math.round(st.ms/6000
  <button class="btn" data-act="home">${esc(t('home'))}</button>`}
 function notebook(){const c=ZAKEN[view.i],st=cs(c.id),p=c.puzzle;const list=Object.keys(p.clues).filter(k=>st.clues.includes(k));
  return topBar(t('notebook'),c.place,'back')+`<div class="card clues">${list.length?list.map(k=>`<div>${ln(p.clues[k])}</div>`).join(''):esc(t('noClues'))}</div>`}
-function dossier(){const done=ZAKEN.filter(c=>S.cases[c.id]&&S.cases[c.id].solved);
- return topBar(t('dossier'))+(done.length?done.map(c=>{const st=S.cases[c.id];return `<div class="card"><b class="disp" style="font-size:1.2rem">${esc(c.place)}</b><p class="small muted">${esc(c.title[nat()])}</p><p style="color:#B8913F;font-size:1.3rem">${'★'.repeat(st.stars)}${'☆'.repeat(3-st.stars)}</p><p class="small muted">${st.errors} ${esc(t('errors'))} · ${st.hints} ${esc(t('hints'))} · ${Math.max(1,Math.round(st.ms/60000))} ${esc(t('minutes'))}</p></div>`}).join(''):`<p class="muted">${esc(t('emptyDossier'))}</p>`)+`<p class="muted">${wordCount()} ${esc(t('learned'))}</p>`}
+function dossier(){const done=ZAKEN.filter(c=>S.cases[c.id]&&S.cases[c.id].solved);const got=S.medals||[];const tot=Math.round(done.reduce((a,c)=>a+(S.cases[c.id].ms||0),0)/60000);
+ const md=`<span class="eye" style="color:var(--pet-t)">${esc(t('medals'))} · ${got.length}/${MEDALS.length}</span><div class="medals">${MEDALS.map(m=>{const g=got.includes(m.id);return `<div class="medal${g?' got':''}"><span class="ms" aria-hidden="true">${esc(m.sym)}</span><b>${esc(m.n[nat()])}</b><span class="small">${esc(m.d[nat()])}</span><span class="sr">${g?'✓':''}</span></div>`}).join('')}</div>`;
+ return topBar(t('dossier'))+md+`<p class="small muted">${esc(t('totalTime'))}: ${tot} ${esc(t('minutes'))}</p>`+(done.length?done.map(c=>{const st=S.cases[c.id];return `<div class="card"><b class="disp" style="font-size:1.2rem">${esc(c.place)}</b><p class="small muted">${esc(c.title[nat()])}</p><p style="color:#B8913F;font-size:1.3rem">${'★'.repeat(st.stars)}${'☆'.repeat(3-st.stars)}</p><p class="small muted">${st.errors} ${esc(t('errors'))} · ${st.hints} ${esc(t('hints'))} · ${Math.max(1,Math.round(st.ms/60000))} ${esc(t('minutes'))}</p></div>`}).join(''):`<p class="muted">${esc(t('emptyDossier'))}</p>`)+`<p class="muted">${wordCount()} ${esc(t('learned'))}</p>`}
 function myWords(){return ALLW.filter(x=>S.words[wkey(x.c,x.w)])}
 function wordsView(){const all=myWords(),f=tmp.f||'all',today=dayNo();
  if(tmp.fc)return flashView();
@@ -368,13 +390,30 @@ function settings(){const sw=(k,v,l)=>`<button class="sw" role="switch" aria-che
  <div><span>${esc(t('rate'))}</span><select data-k="rate" aria-label="${esc(t('rate'))}">${opt('0.75','0,75×',String(S.rate))}${opt('1','1×',String(S.rate))}</select></div>
  <div><span>${esc(t('voices'))}</span>${sw('voices',S.voices,t('voices'))}</div></div>
  <div class="row2"><button class="btn soft" data-act="export">${esc(t('saveFile'))}</button><button class="btn soft" data-act="import">${esc(t('restore'))}</button></div>
- <p class="small muted">${esc(t('saveTxt'))}</p><input type="file" id="imp" accept="application/json,.json" hidden>
+ <p class="small muted">${esc(t('saveTxt'))}</p><div class="row2"><button class="btn soft" data-act="tut">${esc(t('tutorial'))}</button>${HAS_VIDEO?`<button class="btn soft" data-act="video">${esc(t('video'))}</button>`:''}</div><input type="file" id="imp" accept="application/json,.json" hidden>
  ${tmp.wipe?`<div class="card" role="group" aria-label="${esc(t('wipeAsk'))}"><p style="font-weight:700;margin-bottom:.6rem">${esc(t('wipeAsk'))}</p><div style="display:flex;flex-direction:column;gap:.5rem"><button class="btn" data-act="wipe" data-v="prog">${esc(t('wipeProg'))}</button><button class="btn ghost" data-act="wipe" data-v="all">${esc(t('wipeAllTxt'))}</button><button class="btn soft" data-act="wipe" data-v="no">${esc(t('cancel'))}</button></div></div>`:`<button class="btn ghost" data-act="wipeask">${esc(t('wipe'))}…</button>`}
- <p class="small muted" style="text-align:center">Zaak·Kasus · versie 4 · fase 4</p>`}
+ <p class="small muted" style="text-align:center">Zaak·Kasus · versie 5</p>`}
+// ---------- oefenzaak (eerste start) ----------
+const TUT={id:'oefenzaak',level:'S',country:'NL',words:[],puzzle:{rooms:['KKT','KHT','HHT'],
+ roomNames:{K:{nl:'Keuken',id:'Dapur'},T:{nl:'Tuin',id:'Taman'},H:{nl:'Hal',id:'Lorong'}},
+ pieces:[{k:'D',sym:'◆',name:{nl:'de taart',id:'kue'},object:true},{k:'P',sym:'P',name:{nl:'Pieter',id:'Pieter'}},{k:'S',sym:'S',name:{nl:'Siti',id:'Siti'}}],
+ solution:{D:[0,1],P:[1,0],S:[2,2]},culprit:'P',
+ clues:{V1:{nl:'De taart stond in de keuken.',id:'Kue itu ada di dapur.'},V2:{nl:'De taart stond meer naar rechts dan Pieter.',id:'Kue itu ada lebih ke kanan daripada Pieter.'},V3:{nl:'Siti was in de tuin.',id:'Siti ada di taman.'}},
+ who:{nl:'Wie heeft de taart opgegeten?',id:'Siapa yang memakan kue itu?'}}};
+const TUTQ={q:{nl:'Waar zag de tuinman licht?',id:'Di mana tukang kebun melihat lampu?'},opts:{nl:['in de keuken','in de bibliotheek'],id:['di dapur','di perpustakaan']},a:1,clue:{nl:'Er brandde licht in de bibliotheek.',id:'Lampu di perpustakaan menyala.'}};
+function tutorial(){const k=view.t||0,dots=`<div class="prog" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`;
+ const head=`<div class="top"><span class="eye" style="flex:1">Zaak·Kasus</span>${k<4?`<button class="btn soft" data-act="tutskip" style="width:auto;min-height:2.75rem">${esc(t('skip'))}</button>`:''}</div>`+dots;
+ if(k===0)return head+`<h1 style="font-size:2.2rem">${esc(t('tutW'))}</h1><p>${esc(t('tutW2'))}</p><div class="seg" role="group" aria-label="${esc(t('dir'))}"><button data-act="dir" data-v="nl" aria-pressed="${S.dir==='nl'}" lang="nl">Ik leer Indonesisch</button><button data-act="dir" data-v="id" aria-pressed="${S.dir==='id'}" lang="id">Saya belajar bahasa Belanda</button></div>${nextBtn()}`;
+ if(k===1)return head+`<span class="eye">${esc(t('tutR'))}</span><p>${esc(t('tutR2'))}</p><div class="doc">${ln(ZAKEN[0].docs[1].lines[3],true,ZAKEN[0],ZAKEN[0].docs[1].voice)}</div>${nextBtn()}`;
+ if(k===2){const q=TUTQ,ok=tmp.tq===q.a;return head+`<span class="eye">${esc(t('tutQ'))}</span><p>${esc(t('tutQ2'))}</p><div class="line"><span class="disp" style="font-size:1.4rem" lang="${tgt()}">${esc(q.q[tgt()])}</span><span class="nt">${esc(q.q[nat()])}</span></div><div class="opts">${q.opts[tgt()].map((x,i)=>`<button class="opt ${ok&&i===q.a?'ok':tmp.tq===i?'no':''}" data-act="tq" data-i="${i}" ${ok?'disabled':''}>${esc(x)}</button>`).join('')}</div>${ok?`<div class="fb good" role="status"><b>${esc(t('goodClue'))}</b><div class="note">${ln(q.clue,true)}</div></div>${nextBtn()}`:tmp.tq!==undefined?`<p role="status" style="color:var(--acc-t);font-weight:600">${esc(t('wrong'))}</p>`:''}`}
+ if(k===3){const st=cs(TUT.id);st.clues=['V1','V2','V3'];return head+`<span class="eye">${esc(t('tutP'))}</span><p class="small">${esc(t('tutP2'))}</p>`+sPuzzle(TUT,st)}
+ return head+`<div class="card fc"><span class="stars">★★★</span><p class="disp" style="font-size:1.6rem">${esc(t('tutD'))}</p><p class="small muted">${esc(t('tutD2'))}</p></div><button class="btn" data-act="tutdone">${esc(t('startCase'))}</button>${HAS_VIDEO?`<button class="btn soft" data-act="video">${esc(t('video'))}</button>`:''}`}
+const HAS_VIDEO=!!document.querySelector('link[rel=manifest]');
+function videoView(){return topBar(t('video'),'','settings')+`<video controls playsinline preload="metadata" style="width:100%;border-radius:1rem;background:#000" src="tutorial-${nat()}.mp4"></video>`}
 // ---------- acties ----------
 function bind(){app.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',onAct));app.querySelectorAll('select[data-k]').forEach(el=>el.addEventListener('change',e=>{S[el.dataset.k]=el.dataset.k==='rate'?+el.value:el.value;save();render()}));
  const imp=document.getElementById('imp');if(imp)imp.addEventListener('change',()=>{const f=imp.files&&imp.files[0];if(!f)return;f.text().then(txt=>{const o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.cases)throw 0;S=Object.assign(blank(),o);save();toast(t('restored'));render()}).catch(()=>toast(t('badFile')))})}
-function onAct(e){const el=e.currentTarget,a=el.dataset.act;const c=view.i!==undefined?ZAKEN[view.i]:null,st=c?cs(c.id):null;
+function onAct(e){const el=e.currentTarget,a=el.dataset.act;const c=view.screen==='tutorial'?(view.t===1?ZAKEN[0]:TUT):view.i!==undefined?ZAKEN[view.i]:null,st=c?cs(c.id):null;
  switch(a){
  case 'home':go({screen:'home'});break;
  case 'back':go({screen:'caseView',i:view.i});break;
@@ -383,7 +422,7 @@ function onAct(e){const el=e.currentTarget,a=el.dataset.act;const c=view.i!==und
  case 'words':case 'dossier':case 'settings':go({screen:a});break;
  case 'notebook':go({screen:'notebook',i:view.i});break;
  case 'tr':tmp.tr=!trOn();render();break;
- case 'next':st.step++;tmp={};save();render();window.scrollTo(0,0);break;
+ case 'next':if(view.screen==='tutorial'){view.t=(view.t||0)+1;tmp={};render();window.scrollTo(0,0);break}st.step++;tmp={};save();render();window.scrollTo(0,0);break;
  case 'ans':{const s=steps(c)[st.step],q=c.questions[s.i],i=+el.dataset.i;if(i===q.a){st.done[c.id+':'+s.i]=1;if(q.clue&&!st.clues.includes(q.clue))st.clues.push(q.clue);tmp.wrong=[]}else{tmp.wrong=(tmp.wrong||[]).concat(i);st.errors++}save();render();break}
  case 'iv':{try{if(rec)rec.abort()}catch(e){}const off=tmp.srOff;tmp={iv:+el.dataset.i,srOff:off};render();break}
  case 'mic':if(tmp.listening){try{rec.stop()}catch(e){}}else{hush();tmp.heard=undefined;tmp.score=undefined;listen(c)}break;
@@ -400,7 +439,12 @@ function onAct(e){const el=e.currentTarget,a=el.dataset.act;const c=view.i!==und
  case 'hint':{const p=c.puzzle;const x=p.pieces.find(x=>st.board[p.solution[x.k].join(',')]!==x.k);if(!x)break;
   for(const kk in st.board)if(st.board[kk]===x.k)delete st.board[kk];st.board[p.solution[x.k].join(',')]=x.k;st.hints++;save();render();break}
  case 'reveal':{const p=c.puzzle;st.board={};p.pieces.forEach(x=>st.board[p.solution[x.k].join(',')]=x.k);st.skipped=true;st.boardOk=true;save();render();break}
- case 'who':{const k=el.dataset.k;if(k===c.puzzle.culprit){st.solved=true;c.words.forEach(w=>addWord(c,w));st.ms=Date.now()-(st.t0||Date.now());st.stars=starsOf(st);st.step++;tmp={};save();render();window.scrollTo(0,0)}else{tmp.whoWrong=(tmp.whoWrong||[]).concat(k);st.errors++;save();render()}break}
+ case 'who':{const k=el.dataset.k;if(k===c.puzzle.culprit&&view.screen==='tutorial'){S.tutDone=true;save();view.t=4;tmp={};render();break}
+  if(k===c.puzzle.culprit){st.solved=true;st.spk=!!S.spooky;c.words.forEach(w=>addWord(c,w));st.ms=Date.now()-(st.t0||Date.now());st.stars=starsOf(st);st.step++;tmp={};save();render();window.scrollTo(0,0)}else{tmp.whoWrong=(tmp.whoWrong||[]).concat(k);st.errors++;save();render()}break}
+ case 'tutskip':case 'tutdone':S.tutDone=true;delete S.cases.oefenzaak;save();go({screen:'home'});break;
+ case 'tq':tmp.tq=+el.dataset.i;render();break;
+ case 'tut':go({screen:'tutorial',t:0});break;
+ case 'video':go({screen:'video'});break;
  case 'toggle':S[el.dataset.k]=!S[el.dataset.k];save();render();break;
  case 'word':tmp.sheet={c,i:+el.dataset.w};render();break;
  case 'wordc':tmp.sheet={c:ZAKEN.find(z=>z.id===el.dataset.c),i:+el.dataset.w};render();break;
@@ -416,10 +460,11 @@ function onAct(e){const el=e.currentTarget,a=el.dataset.act;const c=view.i!==und
  case 'export':{try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='zaak-kasus-voortgang.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){toast(t('badFile'))}break}
  case 'import':{const i=document.getElementById('imp');if(i)i.click();break}
  case 'wipeask':tmp.wipe=1;render();break;
- case 'wipe':{const v=el.dataset.v;if(v==='prog'){S.cases={};save();toast(t('wiped'))}else if(v==='all'){try{localStorage.removeItem(KEY)}catch(e){}S=blank();toast(t('wiped'))}tmp={};render();break}
+ case 'wipe':{const v=el.dataset.v;if(v==='prog'){S.cases={};S.words={};S.medals=[];S.stats={};save();toast(t('wiped'))}else if(v==='all'){try{localStorage.removeItem(KEY)}catch(e){}S=blank();toast(t('wiped'))}tmp={};render();break}
  }}
 addEventListener('popstate',()=>{});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.theme==='auto')applyLook()});
+if(!S.tutDone)view={screen:'tutorial',t:0};
 render();
 if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>

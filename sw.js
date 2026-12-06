@@ -1,8 +1,10 @@
 // Zaak·Kasus · offline-cache. Eigen naam, zodat andere apps op jmblom73.github.io niet geraakt worden.
-const P='zaak-kasus-',V=P+'caf77e27';
+const P='zaak-kasus-',V=P+'ae443ba8';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)));self.skipWaiting()});
+const LATER=['tutorial-nl.mp4','tutorial-id.mp4'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE).then(()=>c.addAll(LATER).catch(()=>{}))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k.startsWith(P)).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
  if(u.origin===location.origin&&!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;
+ if(r.headers.get('range')){e.respondWith(caches.match(r.url,{cacheName:V}).then(m=>m||fetch(r)));return}
  e.respondWith(caches.open(V).then(c=>c.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque'))c.put(r,res.clone());return res}).catch(()=>c.match('index.html')))))});
