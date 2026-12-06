@@ -1,5 +1,5 @@
 Zaak·Kasus · tweetalige detective-taalapp (Nederlands ⇄ Bahasa Indonesia)
-Versie 6 · december 2026 (met illustraties) · https://jmblom73.github.io/zaak-kasus/
+Versie 7 · december 2026 (398 woorden) · https://jmblom73.github.io/zaak-kasus/
 
 WAT IS HET
 Je lost zes detectivezaken op en leert onderweg Indonesisch (of, als Indonesiër, Nederlands).
@@ -21,6 +21,7 @@ FUNCTIES
 - Eerste start: oefenzaak van drie minuten (later opnieuw via Instellingen > Uitleg opnieuw).
 - Tik op een onderstreept woord: vertaling, woordsoort, voorbeeldzin, voorlezen, toevoegen.
 - Woordenlijst met flitskaarten (herhaling na 1, 3, 7 en 14 dagen). Banjarse woorden hebben een label.
+- Per zaak een voorproefje van 5 woorden en een uitklapbare lijst met alle andere woorden (398 in totaal).
 - Voorlezen per zin of hele tekst, snelheid 0,75× of 1×, eigen stem per personage.
 - Spreekverhoor (zie hieronder).
 - Dossier met sterren, speeltijd en negen medailles.
