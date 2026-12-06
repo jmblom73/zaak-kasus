@@ -1,0 +1,17 @@
+Zaak·Kasus · tweetalige detective-taalapp (Nederlands ⇄ Bahasa Indonesia)
+Versie 1 · fase 1: beginscherm, leerrichting, instellingen en zaak 1 (Huize Ravensteyn, Starter).
+
+Online zetten (GitHub Pages)
+1. Maak op github.com een openbare repo "zaak-kasus" aan.
+2. Zet alle bestanden uit deze map in de hoofdmap van de repo.
+3. Settings > Pages > Branch: main, map / (root) > Save.
+4. Na een minuut staat de app op https://jmblom73.github.io/zaak-kasus/
+
+Installeren op Android
+1. Open de link in Chrome.
+2. Menu (drie puntjes) > "Toevoegen aan startscherm" of "App installeren".
+3. Open de app één keer met internet. Daarna werkt hij ook offline.
+
+Bijwerken
+Zet de nieuwe bestanden in de repo. Het versienummer in sw.js verandert dan vanzelf.
+Open de app met internet en sluit hem; bij de volgende start is de nieuwe versie actief.
