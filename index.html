@@ -93,6 +93,10 @@ select{font:inherit;color:var(--ink);background:var(--pale);border:1px solid var
 .bj{background:#7E611E;color:#FFFCF6;border-radius:99px;padding:.05rem .5rem;font-size:.7rem;font-weight:700;letter-spacing:.05em}
 .chips{display:flex;gap:.4rem;flex-wrap:wrap}.chip{min-height:2.4rem;padding:0 .8rem;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.85rem}.chip[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff;font-weight:700}
 .fc{min-height:14rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;text-align:center}
+.mic{width:4.6rem;height:4.6rem;flex:none;border:none;border-radius:50%;background:var(--acc);color:var(--on-acc);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 .45rem #F3D9A0}
+.mic.on{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 .8rem #F3D9A0}}
+.badge{align-self:flex-start;font-size:.8rem;font-weight:700;color:#fff;padding:.15rem .7rem;border-radius:99px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 :focus-visible{outline:3px solid #B8913F;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
@@ -128,7 +132,14 @@ const T = {
  preview:{nl:'Woordvoorproefje',id:'Kata-kata penting'},
  previewTxt:{nl:'Deze 5 woorden kom je zo tegen.',id:'Anda akan segera bertemu lima kata ini.'},
  interview:{nl:'Verhoor',id:'Interogasi'}, choose:{nl:'Kies een vraag',id:'Pilih pertanyaan'},
- voiceLater:{nl:'Hardop vragen met je stem komt in een volgende versie.',id:'Bertanya dengan suara akan hadir di versi berikutnya.'},
+ sayIt:{nl:'Zeg de vraag hardop.',id:'Ucapkan pertanyaan ini dengan suara keras.'}, listenQ:{nl:'Luister eerst',id:'Dengarkan dulu'},
+ mic:{nl:'Tik en spreek',id:'Ketuk dan bicara'}, listening:{nl:'Ik luister…',id:'Saya mendengarkan…'}, youSaid:{nl:'Je zei',id:'Anda berkata'},
+ sGood:{nl:'Goed',id:'Bagus'}, sAlmost:{nl:'Bijna',id:'Hampir'}, sAgain:{nl:'Opnieuw',id:'Coba lagi'},
+ said:{nl:'Gezegd',id:'Sudah diucapkan'},
+ fallback:{nl:'Geen spraakherkenning? Zeg de vraag hardop en tik op Gezegd.',id:'Tidak ada pengenalan suara? Ucapkan pertanyaannya dengan keras, lalu ketuk "Sudah diucapkan".'},
+ srNote:{nl:'Spraakherkenning werkt in Chrome en heeft meestal internet nodig.',id:'Pengenalan suara berfungsi di Chrome dan biasanya membutuhkan internet.'},
+ micDenied:{nl:'Geen toegang tot de microfoon.',id:'Tidak ada akses ke mikrofon.'},
+ noHear:{nl:'Ik hoorde niets. Probeer het nog eens.',id:'Saya tidak mendengar apa-apa. Coba lagi.'},
  solve:{nl:'Ontknoping',id:'Pengungkapan'},
  rules:{nl:'Zet iedereen op het bord. In elke rij en elke kolom staat precies één figuur. Wie in dezelfde kamer staat als {o}, heeft het gedaan.',id:'Letakkan semua tokoh di papan. Di setiap baris dan setiap kolom ada tepat satu tokoh. Orang yang berada di ruangan yang sama dengan {o} adalah pelakunya.'},
  tapHow:{nl:'Kies een figuur en tik op een vakje. Tik nog eens om het weg te halen.',id:'Pilih tokoh, lalu ketuk kotak. Ketuk lagi untuk menghapusnya.'},
@@ -264,10 +275,32 @@ function sQ(c,st,s){const q=c.questions[s.i],k=c.id+':'+s.i,done=!!st.done[k];
  let fb='';if(done){const cl=q.clue&&c.puzzle.clues[q.clue];fb=`<div class="fb good" role="status"><b>${esc(cl?t('goodClue'):t('good'))}</b>${cl?`<div class="note"><span class="eye" style="color:#7A1F2B">${esc(t('inBook'))}</span>${ln(cl,true,c)}</div>`:''}</div>`}
  else if(wrong.length)fb=`<p role="status" style="color:var(--acc-t);font-weight:600">${esc(t('wrong'))}</p>`;
  return `<span class="small muted">${esc(t('q'))} ${nr} ${esc(t('of'))} ${qs.length}</span><div class="line"><span class="disp" style="font-size:1.5rem" lang="${tgt()}">${esc(q.q[tgt()])}</span>${S.show==='both'?`<span class="nt" lang="${nat()}">${esc(q.q[nat()])}</span>`:''}</div><div class="opts" role="group">${o}</div>${fb}${done?nextBtn():''}`}
+// ---------- spreekverhoor ----------
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+const norm=x=>x.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;let d=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){let p=d[0];d[0]=i;for(let j=1;j<=n;j++){const q=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=q}}return d[n]}
+const sim=(a,b)=>{a=norm(a);b=norm(b);const L=Math.max(a.length,b.length);return L?1-lev(a,b)/L:0};
+const srOK=()=>!!SRC&&navigator.onLine!==false&&!tmp.srOff;
+function listen(c){const iv=c.interview,q=iv.qa[tmp.iv].q[tgt()];if(!srOK())return;try{if(rec)rec.abort()}catch(e){}
+ rec=new SRC();rec.lang=tgt()==='id'?'id-ID':'nl-NL';rec.interimResults=false;rec.maxAlternatives=3;let got=false;
+ rec.onresult=e=>{got=true;const alts=[...e.results[0]].map(r=>r.transcript);let best=alts[0]||'',bs=0;alts.forEach(x=>{const v=sim(x,q);if(v>bs){bs=v;best=x}});
+  tmp.heard=best;tmp.score=bs>=.8?'good':bs>=.55?'almost':'again';if(tmp.score!=='again')tmp.answered=true;tmp.listening=false;render();if(tmp.answered)say([iv.qa[tmp.iv].a[tgt()]],iv.voice)};
+ rec.onerror=e=>{tmp.listening=false;if(['not-allowed','service-not-allowed','network','audio-capture','language-not-supported'].includes(e.error)){tmp.srOff=true;if(e.error==='not-allowed')toast(t('micDenied'))}else if(e.error==='no-speech')toast(t('noHear'));render()};
+ rec.onend=()=>{if(tmp.listening){tmp.listening=false;if(!got)toast(t('noHear'));render()}};
+ try{rec.start();tmp.listening=true;render();const r0=rec;setTimeout(()=>{if(rec===r0&&tmp.listening){try{rec.stop()}catch(e){}}},8000)}catch(e){tmp.srOff=true;render()}}
 function sInterview(c,st){const iv=c.interview,pick=tmp.iv;
- return `<span class="eye">${esc(t('interview'))}</span><div class="card" style="display:flex;gap:.8rem;align-items:center"><div aria-hidden="true" style="width:3.2rem;height:3.2rem;border-radius:50%;background:#7A1F2B;border:3px solid #B8913F;color:#F3E9D8;display:flex;align-items:center;justify-content:center;font-family:Limelight,Georgia,serif;font-size:1.4rem">${esc(iv.who[0])}</div><div><b class="disp" style="font-size:1.25rem">${esc(iv.who)}</b><p class="small muted">${esc(iv.role[tgt()])}</p></div></div>
- <span class="eye" style="color:var(--pet-t)">${esc(t('choose'))}</span><div class="opts">${iv.qa.map((x,i)=>`<button class="opt ${pick===i?'ok':''}" data-act="iv" data-i="${i}" lang="${tgt()}"><span>${esc(x.q[tgt()])}</span>${S.show==='both'?`<span class="nt" lang="${nat()}">${esc(x.q[nat()])}</span>`:''}</button>`).join('')}</div>
- ${pick!==undefined?`<div class="fb good" role="status"><b>${esc(iv.who)}:</b>${ln(iv.qa[pick].a,true,c,iv.voice)}</div>`:''}<p class="small muted">${esc(t('voiceLater'))}</p>${nextBtn()}`}
+ const head=`<span class="eye">${esc(t('interview'))}</span><div class="card" style="display:flex;gap:.8rem;align-items:center"><div aria-hidden="true" style="width:3.2rem;height:3.2rem;border-radius:50%;background:#7A1F2B;border:3px solid #B8913F;color:#F3E9D8;display:flex;align-items:center;justify-content:center;font-family:Limelight,Georgia,serif;font-size:1.4rem">${esc(iv.who[0])}</div><div><b class="disp" style="font-size:1.25rem">${esc(iv.who)}</b><p class="small muted">${esc(iv.role[tgt()])}</p></div></div>`;
+ const list=`<span class="eye" style="color:var(--pet-t)">${esc(t('choose'))}</span><div class="opts">${iv.qa.map((x,i)=>`<button class="opt ${pick===i?'ok':''}" data-act="iv" data-i="${i}" aria-pressed="${pick===i}" lang="${tgt()}"><span>${esc(x.q[tgt()])}</span>${S.show==='both'?`<span class="nt" lang="${nat()}">${esc(x.q[nat()])}</span>`:''}</button>`).join('')}</div>`;
+ let body='';
+ if(pick!==undefined){const qa=iv.qa[pick];
+  const scoreLab={good:t('sGood'),almost:t('sAlmost'),again:t('sAgain')}[tmp.score];const scoreCol={good:'var(--pet)',almost:'#7E611E',again:'var(--acc)'}[tmp.score];
+  body=`<p style="font-weight:600">${esc(t('sayIt'))}</p>
+  <div style="display:flex;align-items:center;gap:1rem">${srOK()?`<button class="mic${tmp.listening?' on':''}" data-act="mic" aria-label="${esc(tmp.listening?t('listening'):t('mic'))}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><path d="M12 18v3"/></svg></button>`:''}
+  <div style="display:flex;flex-direction:column;gap:.3rem;flex:1">${tmp.listening?`<span>${esc(t('listening'))}</span>`:tmp.heard!==undefined?`<span class="small muted">${esc(t('youSaid'))}:</span><span style="font-weight:600">“${esc(tmp.heard)}”</span><span class="badge" style="background:${scoreCol}">${esc(scoreLab)}</span>`:srOK()?`<span class="small muted">${esc(t('mic'))}</span>`:''}</div></div>
+  ${HAS_TTS?`<button class="btn soft" data-act="listenq" style="min-height:2.75rem;font-size:.9rem">${icoSpk} ${esc(t('listenQ'))}</button>`:''}
+  ${!tmp.answered?`<div class="card" style="display:flex;align-items:center;gap:.8rem"><span class="small" style="flex:1">${esc(t('fallback'))}</span><button class="btn ghost" data-act="said" style="width:auto;min-height:2.75rem">${esc(t('said'))}</button></div>`:''}
+  ${tmp.answered?`<div class="fb good" role="status"><b>${esc(iv.who)}:</b>${ln(qa.a,true,c,iv.voice)}</div>`:''}`}
+ return head+list+body+`<p class="small muted">${esc(t('srNote'))}</p>${nextBtn()}`}
 // ---------- mini-Murdoku ----------
 const ROOMC=['#F3D9A0','#DCEAE9','#EFE5D3','#DDE6CF','#F1DCDC','#E4DDF1'];
 function pz(c){const p=c.puzzle;const keys=[...new Set(p.rooms.join(''))];return {p,n:p.rooms.length,col:k=>ROOMC[keys.indexOf(k)%ROOMC.length]}}
@@ -327,7 +360,7 @@ function settings(){const sw=(k,v,l)=>`<button class="sw" role="switch" aria-che
  <div class="row2"><button class="btn soft" data-act="export">${esc(t('saveFile'))}</button><button class="btn soft" data-act="import">${esc(t('restore'))}</button></div>
  <p class="small muted">${esc(t('saveTxt'))}</p><input type="file" id="imp" accept="application/json,.json" hidden>
  ${tmp.wipe?`<div class="card" role="group" aria-label="${esc(t('wipeAsk'))}"><p style="font-weight:700;margin-bottom:.6rem">${esc(t('wipeAsk'))}</p><div style="display:flex;flex-direction:column;gap:.5rem"><button class="btn" data-act="wipe" data-v="prog">${esc(t('wipeProg'))}</button><button class="btn ghost" data-act="wipe" data-v="all">${esc(t('wipeAllTxt'))}</button><button class="btn soft" data-act="wipe" data-v="no">${esc(t('cancel'))}</button></div></div>`:`<button class="btn ghost" data-act="wipeask">${esc(t('wipe'))}…</button>`}
- <p class="small muted" style="text-align:center">Zaak·Kasus · versie 2 · fase 2</p>`}
+ <p class="small muted" style="text-align:center">Zaak·Kasus · versie 3 · fase 3</p>`}
 // ---------- acties ----------
 function bind(){app.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',onAct));app.querySelectorAll('select[data-k]').forEach(el=>el.addEventListener('change',e=>{S[el.dataset.k]=el.dataset.k==='rate'?+el.value:el.value;save();render()}));
  const imp=document.getElementById('imp');if(imp)imp.addEventListener('change',()=>{const f=imp.files&&imp.files[0];if(!f)return;f.text().then(txt=>{const o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.cases)throw 0;S=Object.assign(blank(),o);save();toast(t('restored'));render()}).catch(()=>toast(t('badFile')))})}
@@ -342,7 +375,10 @@ function onAct(e){const el=e.currentTarget,a=el.dataset.act;const c=view.i!==und
  case 'tr':tmp.tr=!trOn();render();break;
  case 'next':st.step++;tmp={};save();render();window.scrollTo(0,0);break;
  case 'ans':{const s=steps(c)[st.step],q=c.questions[s.i],i=+el.dataset.i;if(i===q.a){st.done[c.id+':'+s.i]=1;if(q.clue&&!st.clues.includes(q.clue))st.clues.push(q.clue);tmp.wrong=[]}else{tmp.wrong=(tmp.wrong||[]).concat(i);st.errors++}save();render();break}
- case 'iv':tmp.iv=+el.dataset.i;render();break;
+ case 'iv':{try{if(rec)rec.abort()}catch(e){}const off=tmp.srOff;tmp={iv:+el.dataset.i,srOff:off};render();break}
+ case 'mic':if(tmp.listening){try{rec.stop()}catch(e){}}else{hush();tmp.heard=undefined;tmp.score=undefined;listen(c)}break;
+ case 'listenq':say([c.interview.qa[tmp.iv].q[tgt()]]);break;
+ case 'said':tmp.answered=true;tmp.heard=undefined;tmp.score=undefined;render();say([c.interview.qa[tmp.iv].a[tgt()]],c.interview.voice);break;
  case 'sel':tmp.sel=el.dataset.k;tmp.msg='';render();break;
  case 'cell':{const k=el.dataset.k,sel=tmp.sel||c.puzzle.pieces[0].k;const b=st.board;
   if(b[k]===sel)delete b[k];else{if(sel!=='x')for(const kk in b)if(b[kk]===sel)delete b[kk];b[k]=sel}tmp.msg='';save();render();

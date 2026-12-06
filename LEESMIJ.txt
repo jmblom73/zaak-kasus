@@ -1,5 +1,5 @@
 Zaak·Kasus · tweetalige detective-taalapp (Nederlands ⇄ Bahasa Indonesia)
-Versie 2 · fase 2: tik-op-woord, woordenlijst met flitskaarten, voorlezen (ook per personage), koppeling met Indonesisch oefenen, voortgang bewaren en terugzetten.
+Versie 3 · fase 3: spreekverhoor met spraakherkenning, plus alles uit fase 1 en 2.
 
 Online zetten (GitHub Pages)
 1. Maak op github.com een openbare repo "zaak-kasus" aan.
@@ -15,3 +15,9 @@ Installeren op Android
 Bijwerken
 Zet de nieuwe bestanden in de repo. Het versienummer in sw.js verandert dan vanzelf.
 Open de app met internet en sluit hem; bij de volgende start is de nieuwe versie actief.
+
+Spreekverhoor (verdachte ondervragen met je stem)
+- Werkt in Chrome op Android. De spraakherkenning heeft meestal internet nodig.
+- De eerste keer vraagt Chrome toestemming voor de microfoon.
+- Geen internet of geen toestemming? Zeg de vraag hardop en tik op "Gezegd". Je krijgt dan gewoon het antwoord.
+- Score: Goed, Bijna of Opnieuw. Bij Goed en Bijna antwoordt de verdachte.
