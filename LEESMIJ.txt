@@ -1,5 +1,5 @@
 Zaak·Kasus · tweetalige detective-taalapp (Nederlands ⇄ Bahasa Indonesia)
-Versie 7.1 · december 2026 (403 woorden, 29 Banjar) · https://jmblom73.github.io/zaak-kasus/
+Versie 7.2 · december 2026 (403 woorden, 29 Banjar) · https://jmblom73.github.io/zaak-kasus/
 
 WAT IS HET
 Je lost zes detectivezaken op en leert onderweg Indonesisch (of, als Indonesiër, Nederlands).
