@@ -243,7 +243,7 @@ const T = {
  nextCase:{nl:'Volgende zaak',id:'Kasus berikutnya'}, step:{nl:'Stap',id:'Langkah'},
  accuse:{nl:'Jouw verdenking',id:'Kecurigaan Anda'}, toPuzzle:{nl:'Naar de ontknoping',id:'Ke pengungkapan'},
  accuseQ:{nl:'Wie heeft het volgens jou gedaan? Kies op je gevoel. De puzzel bewijst het straks.',id:'Menurut Anda, siapa pelakunya? Pilih sesuai firasat Anda. Nanti teka-teki akan membuktikannya.'},
- accRight:{nl:'Goed gezien! Je verdacht {n} al vóór de puzzel.',id:'Jeli sekali! Anda sudah mencurigai {n} sebelum teka-teki.'},
+ accRight:{nl:'Goed gezien! Je verdacht {n} al vóór de puzzel.',id:'Pengamatan yang bagus! Anda sudah mencurigai {n} sebelum teka-teki.'},
  accWrong:{nl:'Je verdacht eerst {n}, maar het bewijs wees iemand anders aan.',id:'Awalnya Anda mencurigai {n}, tetapi buktinya menunjuk orang lain.'},
  lookAgain:{nl:'Kijk nog eens naar deze zin',id:'Perhatikan lagi kalimat ini'},
  tapHint:{nl:'Tik op een onderstreept woord voor uitleg.',id:'Ketuk kata yang bergaris bawah untuk penjelasan.'}
@@ -332,7 +332,7 @@ function steps(c){const s=[{k:'intro'}];c.questions.forEach((q,i)=>{if(q.after==
 // Versie 9: vóór de puzzel kiest de speler een verdachte. Oude voortgang schuift één stap op.
 function mig9(o){if(o.sv===9)return o;Object.keys(o.cases||{}).forEach(id=>{const c=ZAKEN.find(z=>z.id===id),st=o.cases[id];if(!c||!st)return;const ai=steps(c).findIndex(x=>x.k==='accuse');if(st.step>=ai)st.step++});o.sv=9;return o}
 if(S.sv!==9){mig9(S);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const ACC=[{nl:'{n}? Interessant. Laten we het bewijzen.',id:'{n}? Menarik. Mari kita buktikan.'},{nl:'{n}? Dat schrijf ik op. Nu zoeken we het bewijs.',id:'{n}? Saya catat. Sekarang kita cari buktinya.'},{nl:'Hmm, {n}… Eens kijken of de feiten kloppen.',id:'Hmm, {n}… Mari kita lihat apakah faktanya cocok.'}];
+const ACC=[{nl:'{n}? Interessant. Laten we het bewijzen.',id:'{n}? Menarik. Mari kita buktikan.'},{nl:'{n}? Dat schrijf ik op. Nu zoeken we het bewijs.',id:'{n}? Saya akan mencatatnya. Sekarang kita cari buktinya.'},{nl:'Hmm, {n}… Eens kijken of de feiten kloppen.',id:'Hmm, {n}… Mari kita lihat apakah faktanya cocok.'}];
 function sAccuse(c,st){const sus=c.puzzle.pieces.filter(x=>!x.object),a=sus.find(x=>x.k===st.accused);const who=ZAKEN.indexOf(c)%2?'Sari':'Daan';
  let re='';if(a){const r=ACC[sus.indexOf(a)%ACC.length],o={nl:r.nl.replace('{n}',a.name.nl),id:r.id.replace('{n}',a.name.id)};re=`<div class="bubble" role="status">${portrait(who,52)}<div style="display:flex;flex-direction:column;gap:.15rem;min-width:0"><span class="eye" style="margin:0">${esc(who)}</span>${ln(o,trOn(),c,who==='Sari'?{p:1.15,r:1}:{p:.9,r:.98})}</div></div>`}
  return `<span class="eye">${esc(t('accuse'))}</span><p>${esc(t('accuseQ'))}</p><div class="suspects">${sus.map(x=>`<button class="sus" data-act="accuse" data-k="${x.k}" aria-pressed="${st.accused===x.k}">${portrait(x.name.nl,64)}<span>${esc(x.name[tgt()])}</span></button>`).join('')}</div>${re}${a?nextBtn(t('toPuzzle')):''}`}
