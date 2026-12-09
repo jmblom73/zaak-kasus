@@ -1,5 +1,5 @@
 Zaak·Kasus · tweetalige detective-taalapp (Nederlands ⇄ Bahasa Indonesia)
-Versie 9 · december 2026 (403 woorden, 29 Banjar) · https://jmblom73.github.io/zaak-kasus/
+Versie 10 · december 2026 (403 woorden, 29 Banjar) · https://jmblom73.github.io/zaak-kasus/
 
 WAT IS HET
 Je lost zes detectivezaken op en leert onderweg Indonesisch (of, als Indonesiër, Nederlands).
@@ -34,7 +34,20 @@ FUNCTIES
 - Koppeling met Indonesisch oefenen: woorden die je daar al kent krijgen een ✓ (alleen lezen).
 - Instellingen: leerrichting, taalweergave, thema, grotere letters, voorleessnelheid.
 - Voortgang bewaren als bestand en terugzetten (handig bij een nieuwe telefoon).
+- Tv-stand voor een smart-tv (zie hieronder).
 - Wissen: alleen voortgang, of alles. Gegevens van je andere apps blijven altijd staan.
+
+OP DE TV (SAMSUNG SMART-TV)
+1. Open de app Internet op de tv en ga naar https://jmblom73.github.io/zaak-kasus/
+2. De tv-stand gaat vanzelf aan: grote letters, liggend scherm, bediening met de afstandsbediening.
+   Gaat hij niet vanzelf aan? Gebruik dan https://jmblom73.github.io/zaak-kasus/?tv=1
+3. Pijltjes: kiezen (een gele rand laat zien waar je bent) · OK: openen of kiezen · Terug: vorig scherm.
+4. Puzzel: kies een figuur, ga met de pijltjes naar een vakje en druk op OK.
+5. Je kunt de tv-stand ook zelf aan- of uitzetten: Instellingen > Tv-stand (Automatisch, Aan, Uit).
+   Met ?tv=0 achter het adres zet je hem uit.
+- Spraakherkenning werkt op een tv meestal niet: zeg de vraag hardop en druk op Gezegd.
+- Voorlezen werkt alleen als de tv een Indonesische of Nederlandse stem heeft.
+- Voortgang staat per toestel; de tv begint dus bij zaak 1.
 
 SPREEKVERHOOR
 - Werkt in Chrome op Android. De spraakherkenning heeft meestal internet nodig.
