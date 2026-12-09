@@ -66,7 +66,7 @@ table.g{border-collapse:collapse;width:100%;font-size:.95rem}table.g td{padding:
 .board{display:grid;gap:3px;background:#2A1D21;padding:3px;border-radius:.6rem;user-select:none}
 .cell{position:relative;aspect-ratio:1;border:none;padding:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem;color:#2A1D21;border-radius:2px}
 .cell .rl{position:absolute;left:4px;top:3px;font-size:.62rem;font-weight:600;color:#4A3B3E;max-width:92%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.cell.shade::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(42,29,33,.13) 0 4px,transparent 4px 9px);pointer-events:none}
+.cell.shade::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:repeating-linear-gradient(45deg,rgba(42,29,33,.13) 0 4px,transparent 4px 9px);pointer-events:none}
 .cell .tok{width:62%;height:62%;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pet);color:#fff;font-size:1.1rem}
 .cell .tok.obj{background:#7A1F2B}
 .cell .x{font-size:1.5rem;color:#4A3B3E;font-weight:400}
@@ -97,7 +97,7 @@ select{font:inherit;color:var(--ink);background:var(--pale);border:1px solid var
 .mic.on{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 .8rem #F3D9A0}}
 .badge{align-self:flex-start;font-size:.8rem;font-weight:700;color:#fff;padding:.15rem .7rem;border-radius:99px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-.scare{position:fixed;inset:0;background:rgba(10,6,7,.94);display:flex;align-items:center;justify-content:center;z-index:20;animation:boo 1.5s ease-out forwards}
+.scare{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(10,6,7,.94);display:flex;align-items:center;justify-content:center;z-index:20;animation:boo 1.5s ease-out forwards}
 @keyframes boo{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.05)}70%{opacity:1}100%{opacity:0}}
 body[data-spook="1"]{--bg:#120C0E;--ink:#F3E9D8;--soft:#D9CBB6;--card:#1E1418;--line:#3E2E33;--pale:#2A1D21;--acc:#9E2A3A;--acc-t:#EFA3AF;--on-acc:#FFF7EC;--brass-t:#E2C27A;--pet:#2C6E7A;--pet-t:#9CCFD6;--ok:#1E3B3F;--ok-t:#CFEDEF;--bad:#4A2229;--bad-t:#F4C2CA;background:var(--bg);color:var(--ink)}
 .medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
@@ -128,7 +128,7 @@ body[data-spook="1"]{--bg:#120C0E;--ink:#F3E9D8;--soft:#D9CBB6;--card:#1E1418;--
 .stamp{position:absolute;right:8%;top:16%;padding:.3rem .9rem;border:4px solid #9E2A3A;color:#9E2A3A;background:rgba(255,252,246,.85);font-family:Limelight,Georgia,serif;font-size:1.7rem;letter-spacing:.12em;transform:rotate(-12deg);animation:stamp .6s .3s cubic-bezier(.2,1.6,.4,1) both;border-radius:.3rem}
 @keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(2.4)}100%{opacity:1;transform:rotate(-12deg) scale(1)}}
 .stars.drop span{display:inline-block;animation:sd .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes sd{0%{opacity:0;transform:translateY(-30px) scale(.4)}100%{opacity:1;transform:none}}
-.medal.got .ms{position:relative;overflow:hidden}.medal.got .ms::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.5s ease-in-out infinite}
+.medal.got .ms{position:relative;overflow:hidden}.medal.got .ms::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.5s ease-in-out infinite}
 @keyframes shine{40%,100%{transform:translateX(120%)}}
 .nw{white-space:nowrap}.case.dark .small,.case.dark .muted{color:#D9CBB6}
 :focus-visible{outline:3px solid #B8913F;outline-offset:2px}
@@ -138,7 +138,7 @@ body[data-spook="1"]{--bg:#120C0E;--ink:#F3E9D8;--soft:#D9CBB6;--card:#1E1418;--
 .sus .pt{border-radius:50%}.sus[aria-pressed=true]{border:2px solid var(--acc-t);background:var(--bad);color:var(--bad-t);transform:translateY(-2px)}
 .bubble{display:flex;gap:.8rem;align-items:flex-start;background:#1E1418;color:#F3E9D8;border-radius:1rem;padding:.9rem 1rem;animation:lk .35s ease-out}.bubble .nt{color:#D9CBB6}.bubble .eye{color:#E2C27A}.bubble .spk{background:#33252A;color:#9CCFD6}.bubble .w{border-bottom-color:#E2C27A}
 .board{gap:1px}
-.cell .ri{position:absolute;inset:18% 18% 12%;display:flex;align-items:center;justify-content:center;color:#2A1D21;opacity:.3;pointer-events:none}.cell .ri svg{width:100%;height:100%;max-width:3.2rem}
+.cell .ri{position:absolute;top:18%;right:18%;bottom:12%;left:18%;display:flex;align-items:center;justify-content:center;color:#2A1D21;opacity:.3;pointer-events:none}.cell .ri svg{width:100%;height:100%;max-width:3.2rem}
 .f-wood{background-image:repeating-linear-gradient(0deg,rgba(42,29,33,.07) 0 1px,transparent 1px 11px)}
 .f-tile{background-image:linear-gradient(45deg,rgba(42,29,33,.06) 25%,transparent 25% 75%,rgba(42,29,33,.06) 75%),linear-gradient(45deg,rgba(42,29,33,.06) 25%,transparent 25% 75%,rgba(42,29,33,.06) 75%);background-size:14px 14px;background-position:0 0,7px 7px}
 .f-grass{background-image:radial-gradient(rgba(31,85,96,.16) 1.2px,transparent 1.6px);background-size:9px 9px}
@@ -157,6 +157,42 @@ body[data-spook="1"]{--bg:#120C0E;--ink:#F3E9D8;--soft:#D9CBB6;--card:#1E1418;--
 .cont .tb{margin:0;width:5.6rem;flex:none;aspect-ratio:1;border-radius:.7rem;border:none}.cont .n{font-family:'Limelight',Georgia,serif;font-size:1.3rem;line-height:1.1}
 .cont .prog{margin-top:.35rem}.cont .go{font-size:2rem;line-height:1;color:var(--brass-t);padding-right:.3rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- tv-stand (versie 10): 16:9, grote letters, bediening met pijltjes en OK ---------- */
+.hm,.hmA,.hmB,.lvs,.lv,.pzw,.pzA,.pzB{display:contents}
+.tvkeys{display:none}
+html.tv{font-size:1.45vw}html.tv.big{font-size:1.7vw}
+@media (max-aspect-ratio:1/1){html.tv{font-size:18px}html.tv.big{font-size:21px}}
+.tv .wrap{max-width:66rem;padding:1.6rem 2.5rem 3rem}
+.tv .sheet{max-width:46rem;padding:1.4rem 2rem 1.8rem}
+.tv .hm{display:grid;grid-template-columns:19rem 1fr;grid-gap:2.2rem;align-items:start}
+.tv .hmA,.tv .hmB,.tv .lv,.tv .pzA,.tv .pzB{display:flex;flex-direction:column;gap:1rem}
+.tv .hm h1{font-size:2.4rem}
+.tv .lvs{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:1.2rem}
+.tv .lv .lvh{margin:0}.tv .lv .grid2{grid-template-columns:1fr}
+.tv .lv .tb{aspect-ratio:16/8}
+.tv .hmA .nav3{grid-template-columns:1fr}.tv .hmA .nav3 .btn{flex-direction:row;justify-content:space-between;padding:.5rem 1rem}
+.tv .tvkeys{display:block;line-height:1.7}
+.tv .hmA .nav3 .btn{min-height:2.3rem}.tv .hmA .heroWrap{max-height:none}
+.tv .spk svg,.tv .ico svg{width:1.1rem;height:1.1rem}.tv .spk{width:2.1rem;height:2.1rem}.tv .ico{width:2.4rem;height:2.4rem}
+.tv .tvkeys kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-radius:.35rem;padding:0 .35rem;background:var(--card)}
+.tv .wl{display:grid!important;grid-template-columns:repeat(3,1fr);grid-gap:.6rem}
+.tv .pzw{display:grid;grid-template-columns:auto 1fr;grid-gap:2rem;align-items:start}
+.tv .pzA .board{width:72vh;max-width:30rem}
+.tv .banner{aspect-ratio:auto;height:26vh}
+.tv .pzB .tg{font-size:1rem}.tv .pzB .nt{font-size:.8rem}.tv .pzB .clues{gap:.15rem}
+.tv .suspects{grid-template-columns:repeat(auto-fill,minmax(9rem,1fr))}
+.tv .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.7rem}
+.tv .cmini .small{display:none}.tv .cmini .stt{display:block}
+.tv :focus{outline:.22rem solid #F3C969;outline-offset:.15rem;box-shadow:0 0 0 .4rem rgba(30,20,24,.75)}
+.tv .case:focus,.tv .cont:focus,.tv .sus:focus,.tv .opt:focus{transform:scale(1.03)}
+.tv .cell:focus{outline-offset:-.3rem;z-index:2}
+.tv .w:focus{background:#F3C969;color:#1E1418;border-radius:.2rem;outline-offset:.05rem}
+.tv .sw:focus{outline-offset:.25rem}
+.tv .case,.tv .cont,.tv .opt,.tv .sus{transition:transform .12s}
+/* oudere tv-browsers: geen flex-gap */
+.nogap .wrap>*+*,.nogap .opts>*+*,.nogap .doc>*+*,.nogap .hmA>*+*,.nogap .hmB>*+*,.nogap .lv>*+*,.nogap .pzA>*+*,.nogap .pzB>*+*,.nogap .sheet>*+*,.nogap .fb>*+*,.nogap .look>*+*,.nogap .case>*+*,.nogap .line>*+*{margin-top:.6rem}
+.nogap .top>*+*,.nogap .btn>*+*,.nogap .cont>*+*,.nogap .bubble>*+*{margin-left:.6rem}
+.nogap .pieces>*,.nogap .chips>*{margin:0 .5rem .5rem 0}
 </style>
 </head>
 <body>
@@ -246,18 +282,33 @@ const T = {
  accRight:{nl:'Goed gezien! Je verdacht {n} al vóór de puzzel.',id:'Pengamatan yang bagus! Anda sudah mencurigai {n} sebelum teka-teki.'},
  accWrong:{nl:'Je verdacht eerst {n}, maar het bewijs wees iemand anders aan.',id:'Awalnya Anda mencurigai {n}, tetapi buktinya menunjuk orang lain.'},
  lookAgain:{nl:'Kijk nog eens naar deze zin',id:'Perhatikan lagi kalimat ini'},
- tapHint:{nl:'Tik op een onderstreept woord voor uitleg.',id:'Ketuk kata yang bergaris bawah untuk penjelasan.'}
+ tapHint:{nl:'Tik op een onderstreept woord voor uitleg.',id:'Ketuk kata yang bergaris bawah untuk penjelasan.'},
+ // versie 10: tv-stand. Een sleutel met TV erachter vervangt de gewone tekst als de tv-stand aan staat.
+ tv:{nl:'Tv-stand',id:'Mode TV'}, tvTxt:{nl:'Grote letters, bediening met de afstandsbediening',id:'Huruf besar, dikendalikan dengan remote TV'},
+ tvAuto:{nl:'Automatisch',id:'Otomatis'}, tvOn:{nl:'Aan',id:'Nyala'}, tvOff:{nl:'Uit',id:'Mati'},
+ tvKeys:{nl:'<kbd>◀ ▲ ▼ ▶</kbd> kiezen · <kbd>OK</kbd> openen · <kbd>↩</kbd> terug',id:'<kbd>◀ ▲ ▼ ▶</kbd> memilih · <kbd>OK</kbd> membuka · <kbd>↩</kbd> kembali'},
+ tapHintTV:{nl:'Ga met de pijltjes naar een onderstreept woord en druk op OK voor uitleg.',id:'Pindah ke kata yang bergaris bawah dengan tombol panah, lalu tekan OK untuk penjelasan.'},
+ tapHowTV:{nl:'Kies een figuur, ga met de pijltjes naar een vakje en druk op OK. Nog een keer OK haalt het weg.',id:'Pilih tokoh, pindah ke kotak dengan tombol panah, lalu tekan OK. Tekan OK sekali lagi untuk menghapusnya.'},
+ fallbackTV:{nl:'Zeg de vraag hardop en druk op Gezegd.',id:'Ucapkan pertanyaannya dengan suara keras, lalu tekan "Sudah diucapkan".'},
+ srNoteTV:{nl:'Op een tv werkt spraakherkenning meestal niet. Zeg de vraag dan gewoon hardop.',id:'Di TV, pengenalan suara biasanya tidak berfungsi. Ucapkan saja pertanyaannya dengan suara keras.'},
+ tutR2TV:{nl:'Elke zaak heeft teksten in de taal die je leert. Ga met de pijltjes naar een onderstreept woord en druk op OK: je ziet de vertaling en kunt het woord laten voorlezen.',id:'Setiap kasus punya teks dalam bahasa yang Anda pelajari. Pindah ke kata yang bergaris bawah dengan tombol panah, lalu tekan OK: Anda melihat terjemahannya dan bisa mendengarnya.'},
+ noWordsTV:{nl:'Nog geen woorden. Los een zaak op of kies een onderstreept woord.',id:'Belum ada kata. Selesaikan kasus atau pilih kata yang bergaris bawah.'}
 };
 let S = load(), storeOK = true, view = {screen:'home'}, tmp = {};
-function blank(){return {dir:(navigator.language||'').toLowerCase().startsWith('id')?'id':'nl',show:'both',spooky:true,theme:'auto',big:false,rate:1,voices:true,cases:{},words:{},sv:9}}
+// ---------- tv-stand ----------
+// Automatisch aan in de browser van een smart-tv (Samsung Tizen e.d.), of via ?tv=1 / ?tv=0 in het adres.
+const TV_UA=/SMART-?TV|Tizen|Web0S|webOS|HbbTV|NetCast|GoogleTV|Android TV|BRAVIA|CrKey/i.test(navigator.userAgent);
+(function(){const m=/[?&]tv=(1|0|auto)\b/.exec(location.search);if(m){S.tv=m[1]==='1'?'on':m[1]==='0'?'off':'auto';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}})();
+let TV=false;const isTV=()=>S.tv==='on'||(S.tv!=='off'&&TV_UA);
+function blank(){return {dir:(navigator.language||'').toLowerCase().startsWith('id')?'id':'nl',show:'both',spooky:true,theme:'auto',big:false,tv:'auto',rate:1,voices:true,cases:{},words:{},sv:9}}
 function load(){try{const r=localStorage.getItem(KEY);return Object.assign(blank(),r?mig9(JSON.parse(r)):{})}catch(e){storeOK=false;return blank()}}
 function save(){try{checkMedals();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(storeOK){storeOK=false;toast(t('noStore'))}}}
 const nat=()=>S.dir, tgt=()=>S.dir==='nl'?'id':'nl';
-const t=k=>(T[k]||{})[nat()]||k;
+const t=k=>(TV&&T[k+'TV']||T[k]||{})[nat()]||k;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=document.getElementById('app');
 const icoBack='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
-function applyLook(){const d=document.documentElement;const dark=S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=dark?'dark':'light';d.classList.toggle('big',!!S.big);d.lang=nat()}
+function applyLook(){const d=document.documentElement;const dark=S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=dark?'dark':'light';d.classList.toggle('big',!!S.big);TV=isTV();d.classList.toggle('tv',TV);d.lang=nat()}
 function toast(msg){const o=document.querySelector('.toast');if(o)o.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
 function go(v){hush();view=v;tmp={};render();window.scrollTo(0,0)}
 function cs(id){return S.cases[id]||(S.cases[id]={step:0,errors:0,hints:0,clues:[],done:{},board:{},solved:false,skipped:false,t0:0,ms:0})}
@@ -307,23 +358,24 @@ function hush(){sayTok++;if(HAS_TTS)try{speechSynthesis.cancel()}catch(e){}}
 if(HAS_TTS)try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged',()=>{})}catch(e){}
 function topBar(title,sub,backTo){return `<div class="top"><button class="ico" data-act="${backTo||'home'}" aria-label="${esc(t('back'))}">${icoBack}</button><div style="display:flex;flex-direction:column;flex:1;min-width:0">${sub?`<span class="eye">${esc(sub)}</span>`:''}<span class="disp" style="font-size:1.3rem">${esc(title)}</span></div></div>`}
 // ---------- schermen ----------
-function render(){applyLook();const cc=curCase();document.body.dataset.spook=cc&&cc.tone==='griezel'&&S.spooky?'1':'';LINES=[];const f={home,caseView,dossier,settings,notebook,words:wordsView,tutorial,video:videoView}[view.screen]||home;app.innerHTML=f()+wordSheet();bind()}
+function render(){const fk=TV?focusKey(document.activeElement):null;applyLook();const cc=curCase();document.body.dataset.spook=cc&&cc.tone==='griezel'&&S.spooky?'1':'';LINES=[];const f={home,caseView,dossier,settings,notebook,words:wordsView,tutorial,video:videoView}[view.screen]||home;app.innerHTML=f()+wordSheet();bind();fixAspect();if(TV){tvHist();tvFocus(fk)}}
 function readAllBtn(lines,voice){if(!HAS_TTS)return '';const id='L'+(LINES.push({all:lines.map(l=>l[tgt()]),voice})-1);return `<button class="btn soft" data-act="say" data-l="${id}" style="min-height:2.75rem;font-size:.9rem">${icoSpk} ${esc(t('readAll'))}</button>`}
 function home(){
  const card=(c,i)=>{const st=S.cases[c.id],sp=c.tone==='griezel';const stat=st&&st.solved?`<span class="stt" style="color:var(--brass-t)">${'★'.repeat(st.stars)}${'☆'.repeat(3-st.stars)}</span>`:st&&st.step>0?`<span class="stt" style="color:var(--acc-t)">${esc(t('cont'))}</span>`:`<span class="small muted">${esc(c.title[nat()])}</span>`;
   return `<button class="case cmini${sp?' dark':''}" data-act="open" data-i="${i}"><span class="tb">${scene(c.id,c.level)}</span><span class="k">${i+1} · ${esc(c.country)}</span><span class="n">${esc(c.place)}</span>${stat}</button>`};
  const z=['S','G','L'].map(lv=>{const cs2=ZAKEN.map((c,i)=>[c,i]).filter(([c])=>c.level===lv);const n=cs2[0]?cs2[0][0].puzzle.rooms.length:0;
-  return `<div class="lvh"><span class="eye" style="color:var(--pet-t)">${esc(LVL[lv][nat()])}</span><span class="small muted">${n}×${n}</span></div><div class="grid2">${cs2.map(([c,i])=>card(c,i)).join('')}</div>`}).join('');
+  return `<div class="lv"><div class="lvh"><span class="eye" style="color:var(--pet-t)">${esc(LVL[lv][nat()])}</span><span class="small muted">${n}×${n}</span></div><div class="grid2">${cs2.map(([c,i])=>card(c,i)).join('')}</div></div>`}).join('');
  // bovenaan: verder met de zaak waar je mee bezig bent, anders de volgende zaak
  const busy=ZAKEN.map((c,i)=>[c,i]).filter(([c])=>{const st=S.cases[c.id];return st&&st.step>0&&!st.solved});
  const pick=busy.find(([c])=>c.id===S.last)||busy[0]||ZAKEN.map((c,i)=>[c,i]).find(([c])=>!(S.cases[c.id]&&S.cases[c.id].solved));
  let l='';if(pick){const [c,i]=pick,st=S.cases[c.id],on=st&&st.step>0,ss=steps(c);
   l=`<button class="cont${c.tone==='griezel'?' dark':''}" data-act="open" data-i="${i}"><span class="tb">${scene(c.id,c.level)}</span><span style="display:flex;flex-direction:column;gap:.1rem;min-width:0;flex:1"><span class="eye">${esc(on?t('cont'):t('nextCase'))}</span><span class="n">${esc(c.place)}</span><span class="small muted">${on?`${esc(t('step'))} ${Math.min(st.step+1,ss.length)} ${esc(t('of'))} ${ss.length}`:esc(c.title[nat()])}</span>${on?`<span class="prog" aria-hidden="true">${ss.map((x,j)=>`<i class="${j<=st.step?'on':''}"></i>`).join('')}</span>`:''}</span><span class="go" aria-hidden="true">›</span></button>`}
  const solvedN=Object.values(S.cases).filter(x=>x.solved).length;
- return `<div class="heroWrap">${duo()}</div><div style="display:flex;flex-direction:column;gap:.25rem"><span class="eye">Detective-taalapp · NL ⇄ ID</span><h1>Zaak·Kasus</h1><p class="muted">${esc(t('tag'))}</p></div>
+ const nav=`<nav class="nav3" aria-label="Menu"><button class="btn soft" data-act="words">${esc(t('words'))}<span>${wordCount()} ${esc(t('learned'))}</span></button><button class="btn soft" data-act="dossier">${esc(t('dossier'))}<span>${solvedN} ${esc(t('solved').toLowerCase())}</span></button><button class="btn soft" data-act="settings">${esc(t('settings'))}</button></nav>`;
+ return `<div class="hm"><div class="hmA"><div class="heroWrap">${duo()}</div><div style="display:flex;flex-direction:column;gap:.25rem"><span class="eye">Detective-taalapp · NL ⇄ ID</span><h1>Zaak·Kasus</h1><p class="muted">${esc(t('tag'))}</p></div>
  <div class="seg" role="group" aria-label="${esc(t('dir'))}"><button data-act="dir" data-v="nl" aria-pressed="${S.dir==='nl'}" lang="nl">Ik leer Indonesisch</button><button data-act="dir" data-v="id" aria-pressed="${S.dir==='id'}" lang="id">Saya belajar bahasa Belanda</button></div>
- ${l}${z}
- <nav class="nav3" aria-label="Menu"><button class="btn soft" data-act="words">${esc(t('words'))}<span>${wordCount()} ${esc(t('learned'))}</span></button><button class="btn soft" data-act="dossier">${esc(t('dossier'))}<span>${solvedN} ${esc(t('solved').toLowerCase())}</span></button><button class="btn soft" data-act="settings">${esc(t('settings'))}</button></nav>`}
+ ${TV?nav:''}${TV?`<p class="tvkeys small muted">${t('tvKeys')}</p>`:''}</div><div class="hmB">${l}<div class="lvs">${z}</div></div></div>
+ ${TV?'':nav}`}
 function wordCount(){return Object.keys(S.words||{}).length}
 // Stappen van een zaak: intro, voorproefje, per document de tekst en de vragen, verhoor, puzzel, afsluiting.
 function steps(c){const s=[{k:'intro'}];c.questions.forEach((q,i)=>{if(q.after==='intro')s.push({k:'q',i})});s.push({k:'preview'});
@@ -623,14 +675,14 @@ function sPuzzle(c,st){const {p,n,col}=pz(c);const b=st.board;const obj=p.pieces
  const sel=tmp.sel||p.pieces[0].k;
  const placed=k=>Object.values(b).includes(k);
  const chips=p.pieces.map(x=>`<button class="pc${placed(x.k)?' done':''}" data-act="sel" data-k="${x.k}" aria-pressed="${sel===x.k}"><span class="mini">${x.object?(c.id==='oefenzaak'?taart:kainIco):(portrait(x.name.nl,24)||esc(x.sym))}</span>${esc(x.object?x.name[tgt()]:x.name.nl)}</button>`).join('')+`<button class="pc" data-act="sel" data-k="x" aria-pressed="${sel==='x'}">× ${esc(t('cross'))}</button>`;
+ const rules=`<p class="small">${esc(t('rules').replace('{o}',obj.name[nat()]))}</p><p class="small muted">${esc(t('tapHow'))}</p>`;
  const clues=Object.keys(p.clues).filter(k=>st.clues.includes(k)).map(k=>`<div>${ln(p.clues[k])}</div>`).join('');
  if(tmp.who!==undefined||st.boardOk){const sus=p.pieces.filter(x=>!x.object);const w=tmp.whoWrong||[];
-  return `<span class="eye">${esc(t('solve'))}</span><div class="board won" style="grid-template-columns:repeat(${n},1fr)">${cells}</div><p role="status" style="font-weight:700;color:var(--pet-t)">${esc(t('boardOk'))}</p><div class="line"><span class="disp" style="font-size:1.4rem" lang="${tgt()}">${esc(p.who[tgt()])}</span>${trOn()?`<span class="nt">${esc(p.who[nat()])}</span>`:''}</div><div class="opts">${sus.map(x=>`<button class="opt ${w.includes(x.k)?'no':''}" data-act="who" data-k="${x.k}">${esc(x.name.nl)}</button>`).join('')}</div>${w.length?`<p role="status" style="color:var(--acc-t);font-weight:600">${esc(t('wrong'))}</p>`:''}`}
- return `<span class="eye">${esc(t('solve'))}</span><p class="small">${esc(t('rules').replace('{o}',obj.name[nat()]))}</p><p class="small muted">${esc(t('tapHow'))}</p>
- <div class="board${tmp.shake?' shake':''}" style="grid-template-columns:repeat(${n},1fr)">${cells}</div><div class="pieces" role="group">${chips}</div>
+  return `<span class="eye">${esc(t('solve'))}</span><div class="pzw"><div class="pzA"><div class="board won" style="grid-template-columns:repeat(${n},1fr)">${cells}</div></div><div class="pzB"><p role="status" style="font-weight:700;color:var(--pet-t)">${esc(t('boardOk'))}</p><div class="line"><span class="disp" style="font-size:1.4rem" lang="${tgt()}">${esc(p.who[tgt()])}</span>${trOn()?`<span class="nt">${esc(p.who[nat()])}</span>`:''}</div><div class="opts">${sus.map(x=>`<button class="opt ${w.includes(x.k)?'no':''}" data-act="who" data-k="${x.k}">${esc(x.name.nl)}</button>`).join('')}</div>${w.length?`<p role="status" style="color:var(--acc-t);font-weight:600">${esc(t('wrong'))}</p>`:''}</div></div>`}
+ return `<span class="eye">${esc(t('solve'))}</span>${TV?'':rules}<div class="pzw"><div class="pzA"><div class="board${tmp.shake?' shake':''}" style="grid-template-columns:repeat(${n},1fr)">${cells}</div></div><div class="pzB">${TV?rules:''}<div class="pieces" role="group">${chips}</div>
  <div class="card"><span class="eye" style="color:var(--pet-t)">${esc(t('statements'))}</span><div class="clues" style="margin-top:.4rem">${clues||esc(t('noClues'))}</div></div>
  ${tmp.msg?`<p role="status" style="color:var(--acc-t);font-weight:600">${esc(tmp.msg)}</p>`:''}
- <button class="btn" data-act="check">${esc(t('check'))}</button><div class="row2"><button class="btn soft" data-act="hint" style="flex-direction:column;gap:0">${esc(t('hint'))}<span class="small muted" style="font-weight:400">${esc(t('hintCost'))}</span></button><button class="btn ghost" data-act="reveal" style="flex-direction:column;gap:0">${esc(t('reveal'))}<span class="small" style="font-weight:400">${esc(t('revealCost'))}</span></button></div>`}
+ <button class="btn" data-act="check">${esc(t('check'))}</button><div class="row2"><button class="btn soft" data-act="hint" style="flex-direction:column;gap:0">${esc(t('hint'))}<span class="small muted" style="font-weight:400">${esc(t('hintCost'))}</span></button><button class="btn ghost" data-act="reveal" style="flex-direction:column;gap:0">${esc(t('reveal'))}<span class="small" style="font-weight:400">${esc(t('revealCost'))}</span></button></div></div></div>`}
 // Sterren in halve punten: 2 of meer fouten kost 1 ster, 5 of meer nog 1, elke hint een halve. Onthullen: hoogstens 2.
 function starsOf(st){let h=6;if(st.errors>=2)h-=2;if(st.errors>=5)h-=2;h-=st.hints;let s=Math.max(1,Math.floor(h/2));if(st.skipped)s=Math.min(s,2);return s}
 function accLine(c,st){if(!st.accused)return '';const p=c.puzzle,x=p.pieces.find(y=>y.k===st.accused);if(!x)return '';const ok=st.accused===p.culprit;return `<p class="small" style="margin-top:.5rem;font-weight:700;color:${ok?'var(--pet-t)':'var(--soft)'}">${ok?'🔍 ':''}${esc(t(ok?'accRight':'accWrong').replace('{n}',x.name[nat()]))}</p>`}
@@ -651,7 +703,7 @@ function wordsView(){const all=myWords(),f=tmp.f||'all',today=dayNo();
  const chip=(v,l)=>`<button class="chip" data-act="wf" data-v="${v}" aria-pressed="${f===v}">${esc(l)}</button>`;
  return topBar(t('words'))+(all.length?`<div class="chips" role="group">${chip('all',t('all')+' · '+all.length)}${chip('due',t('due')+' · '+dueN)}${ZAKEN.map(c=>chip(c.id,c.place)).join('')}</div>
  <button class="btn" data-act="fcstart" ${dueN?'':'disabled'}>${esc(t('flash'))} (${dueN})</button>
- <div style="display:flex;flex-direction:column;gap:.45rem">${list.map(x=>{const i=x.c.words.indexOf(x.w),b=S.words[wkey(x.c,x.w)].box;return `<div class="wordrow"><span style="display:flex;flex-direction:column"><button class="w" data-act="wordc" data-c="${x.c.id}" data-w="${i}" style="font-size:1.1rem;font-weight:700;align-self:flex-start" lang="${tgt()}">${esc(x.w[tgt()])}</button><span class="small muted" lang="${nat()}">${esc(x.w[nat()])}${x.w.banjar?' <span class="bj">Banjar</span>':''}${ioKnown(x.w)?' · ✓':''}</span></span><span class="small" style="color:var(--brass-t);white-space:nowrap" aria-label="${b}/3">${'●'.repeat(b)}${'○'.repeat(3-b)}</span></div>`}).join('')}</div>`:`<p class="muted">${esc(t('noWords'))}</p>`)}
+ <div class="wl" style="display:flex;flex-direction:column;gap:.45rem">${list.map(x=>{const i=x.c.words.indexOf(x.w),b=S.words[wkey(x.c,x.w)].box;return `<div class="wordrow"><span style="display:flex;flex-direction:column"><button class="w" data-act="wordc" data-c="${x.c.id}" data-w="${i}" style="font-size:1.1rem;font-weight:700;align-self:flex-start" lang="${tgt()}">${esc(x.w[tgt()])}</button><span class="small muted" lang="${nat()}">${esc(x.w[nat()])}${x.w.banjar?' <span class="bj">Banjar</span>':''}${ioKnown(x.w)?' · ✓':''}</span></span><span class="small" style="color:var(--brass-t);white-space:nowrap" aria-label="${b}/3">${'●'.repeat(b)}${'○'.repeat(3-b)}</span></div>`}).join('')}</div>`:`<p class="muted">${esc(t('noWords'))}</p>`)}
 function flashView(){const q=tmp.fc;if(!q.length)return topBar(t('flash'),'','words')+`<div class="card fc"><p class="disp" style="font-size:1.6rem">${esc(t('fcDone'))}</p></div><button class="btn" data-act="words">${esc(t('back'))}</button>`;
  const x=q[0],ex=exampleOf(x.c,x.w);
  return topBar(t('flash'),String(q.length),'words')+`<div class="card fc"><b class="disp" style="font-size:2rem" lang="${tgt()}">${esc(x.w[tgt()])}</b>${HAS_TTS?`<button class="spk" data-act="sayfc" aria-label="${esc(t('read'))}" style="width:2.75rem;height:2.75rem">${icoSpk}</button>`:''}
@@ -659,18 +711,21 @@ function flashView(){const q=tmp.fc;if(!q.length)return topBar(t('flash'),'','wo
  ${tmp.open?`<div class="row2"><button class="btn ghost" data-act="fc" data-v="0">${esc(t('notYetW'))}</button><button class="btn" data-act="fc" data-v="1">${esc(t('knew'))}</button></div>`:`<button class="btn" data-act="fcopen">${esc(t('showA'))}</button>`}`}
 function settings(){const sw=(k,v,l)=>`<button class="sw" role="switch" aria-checked="${!!v}" aria-label="${esc(l)}" data-act="toggle" data-k="${k}"></button>`;
  const opt=(v,l,cur)=>`<option value="${v}" ${cur===v?'selected':''}>${esc(l)}</option>`;
+ // op de tv: knoppen in plaats van een keuzelijst (werkt beter met de afstandsbediening)
+ const sel=(k,list,cur)=>TV?`<div class="chips" role="group" aria-label="${esc(t(k==='rate'?'rate':k))}">${list.map(([v,l])=>`<button class="chip" data-act="setk" data-k="${k}" data-v="${v}" aria-pressed="${String(cur)===v}">${esc(l)}</button>`).join('')}</div>`:`<select data-k="${k}" aria-label="${esc(t(k))}">${list.map(([v,l])=>opt(v,l,String(cur))).join('')}</select>`;
  return topBar(t('settings'))+`<div class="set">
- <div><span>${esc(t('dir'))}</span><select data-k="dir" aria-label="${esc(t('dir'))}">${opt('nl','Ik leer Indonesisch',S.dir)}${opt('id','Saya belajar bahasa Belanda',S.dir)}</select></div>
- <div><span>${esc(t('show'))}</span><select data-k="show" aria-label="${esc(t('show'))}">${opt('both',t('showBoth'),S.show)}${opt('target',t('showTgt'),S.show)}</select></div>
+ <div><span>${esc(t('dir'))}</span>${sel('dir',[['nl','Ik leer Indonesisch'],['id','Saya belajar bahasa Belanda']],S.dir)}</div>
+ <div><span>${esc(t('show'))}</span>${sel('show',[['both',t('showBoth')],['target',t('showTgt')]],S.show)}</div>
+ <div><span style="display:flex;flex-direction:column"><span>${esc(t('tv'))}</span><span class="small muted">${esc(t('tvTxt'))}</span></span>${sel('tv',[['auto',t('tvAuto')],['on',t('tvOn')],['off',t('tvOff')]],S.tv||'auto')}</div>
  <div><span style="display:flex;flex-direction:column"><span>${esc(t('spooky'))}</span><span class="small muted">${esc(t('spookyTxt'))}</span></span>${sw('spooky',S.spooky,t('spooky'))}</div>
- <div><span>${esc(t('theme'))}</span><select data-k="theme" aria-label="${esc(t('theme'))}">${opt('auto',t('auto'),S.theme)}${opt('light',t('light'),S.theme)}${opt('dark',t('dark'),S.theme)}</select></div>
+ <div><span>${esc(t('theme'))}</span>${sel('theme',[['auto',t('auto')],['light',t('light')],['dark',t('dark')]],S.theme)}</div>
  <div><span>${esc(t('big'))}</span>${sw('big',S.big,t('big'))}</div>
- <div><span>${esc(t('rate'))}</span><select data-k="rate" aria-label="${esc(t('rate'))}">${opt('0.75','0,75×',String(S.rate))}${opt('1','1×',String(S.rate))}</select></div>
+ <div><span>${esc(t('rate'))}</span>${sel('rate',[['0.75','0,75×'],['1','1×']],S.rate)}</div>
  <div><span>${esc(t('voices'))}</span>${sw('voices',S.voices,t('voices'))}</div></div>
- <div class="row2"><button class="btn soft" data-act="export">${esc(t('saveFile'))}</button><button class="btn soft" data-act="import">${esc(t('restore'))}</button></div>
- <p class="small muted">${esc(t('saveTxt'))}</p><div class="row2"><button class="btn soft" data-act="tut">${esc(t('tutorial'))}</button>${HAS_VIDEO?`<button class="btn soft" data-act="video">${esc(t('video'))}</button>`:''}</div><input type="file" id="imp" accept="application/json,.json" hidden>
+ ${TV?'':`<div class="row2"><button class="btn soft" data-act="export">${esc(t('saveFile'))}</button><button class="btn soft" data-act="import">${esc(t('restore'))}</button></div>
+ <p class="small muted">${esc(t('saveTxt'))}</p>`}<div class="row2"><button class="btn soft" data-act="tut">${esc(t('tutorial'))}</button>${HAS_VIDEO?`<button class="btn soft" data-act="video">${esc(t('video'))}</button>`:''}</div><input type="file" id="imp" accept="application/json,.json" hidden>
  ${tmp.wipe?`<div class="card" role="group" aria-label="${esc(t('wipeAsk'))}"><p style="font-weight:700;margin-bottom:.6rem">${esc(t('wipeAsk'))}</p><div style="display:flex;flex-direction:column;gap:.5rem"><button class="btn" data-act="wipe" data-v="prog">${esc(t('wipeProg'))}</button><button class="btn ghost" data-act="wipe" data-v="all">${esc(t('wipeAllTxt'))}</button><button class="btn soft" data-act="wipe" data-v="no">${esc(t('cancel'))}</button></div></div>`:`<button class="btn ghost" data-act="wipeask">${esc(t('wipe'))}…</button>`}
- <p class="small muted" style="text-align:center">Zaak·Kasus · versie 5</p>`}
+ <p class="small muted" style="text-align:center">Zaak·Kasus · versie 10</p>`}
 // ---------- oefenzaak (eerste start) ----------
 const TUT={id:'oefenzaak',level:'S',country:'NL',words:[],puzzle:{rooms:['KKT','KHT','HHT'],
  roomNames:{K:{nl:'Keuken',id:'Dapur'},T:{nl:'Tuin',id:'Taman'},H:{nl:'Hal',id:'Lorong'}},
@@ -725,9 +780,10 @@ function onAct(e){const el=e.currentTarget,a=el.dataset.act;const c=view.screen=
  case 'tut':go({screen:'tutorial',t:0});break;
  case 'video':go({screen:'video'});break;
  case 'toggle':S[el.dataset.k]=!S[el.dataset.k];save();render();break;
- case 'word':tmp.sheet={c,i:+el.dataset.w};render();break;
- case 'wordc':tmp.sheet={c:ZAKEN.find(z=>z.id===el.dataset.c),i:+el.dataset.w};render();break;
- case 'closesheet':tmp.sheet=null;render();break;
+ case 'setk':{const k=el.dataset.k,v=el.dataset.v;S[k]=k==='rate'?+v:v;save();render();break}
+ case 'word':sheetRet=focusKey(el);tmp.sheet={c,i:+el.dataset.w};render();break;
+ case 'wordc':sheetRet=focusKey(el);tmp.sheet={c:ZAKEN.find(z=>z.id===el.dataset.c),i:+el.dataset.w};render();break;
+ case 'closesheet':tmp.sheet=null;render();if(TV&&sheetRet)tvFocus(sheetRet,1);break;
  case 'addw':{const x=tmp.sheet;addWord(x.c,x.c.words[x.i]);save();render();break}
  case 'sayw':{const x=tmp.sheet;say([x.c.words[x.i][tgt()]]);break}
  case 'say':{const L=LINES[+el.dataset.l.slice(1)];if(L)say(L.all||[L.o[tgt()]],L.voice);break}
@@ -741,8 +797,58 @@ function onAct(e){const el=e.currentTarget,a=el.dataset.act;const c=view.screen=
  case 'wipeask':tmp.wipe=1;render();break;
  case 'wipe':{const v=el.dataset.v;if(v==='prog'){S.cases={};S.words={};S.medals=[];S.stats={};save();toast(t('wiped'))}else if(v==='all'){try{localStorage.removeItem(KEY)}catch(e){}S=blank();toast(t('wiped'))}tmp={};render();break}
  }}
-addEventListener('popstate',()=>{});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.theme==='auto')applyLook()});
+// ---------- tv-stand: bediening met pijltjes, OK en Terug (versie 10) ----------
+let lastSig='',sheetRet=null,lastBack=0;
+const FOC='button:not([disabled]),select,summary,video,a[href]';
+const sig=()=>{const c=view.i!==undefined&&view.screen==='caseView'?ZAKEN[view.i]:null;return [view.screen,view.i,view.t,c&&S.cases[c.id]?S.cases[c.id].step:'',tmp.fc?'fc':''].join('|')};
+function isVis(el){const r=el.getBoundingClientRect();return r.width>0&&r.height>0}
+function focusables(){const root=app.querySelector('.sheet')||app;return Array.prototype.filter.call(root.querySelectorAll(FOC),isVis)}
+function keySel(k){let q='[data-act="'+k.act+'"]';['i','k','v','w','c','l'].forEach(a=>{if(k[a]!==undefined)q+='[data-'+a+'="'+String(k[a]).replace(/["\\]/g,'\\$&')+'"]'});return q}
+function focusKey(el){if(!el||!el.dataset||!el.dataset.act||!app.contains(el))return null;const d=el.dataset,k={act:d.act,i:d.i,k:d.k,v:d.v,w:d.w,c:d.c,l:d.l};k.n=Array.prototype.indexOf.call(app.querySelectorAll(keySel(k)),el);return k}
+function findKey(k){const l=app.querySelectorAll(keySel(k)),el=l[k.n]||l[0];return el&&!el.disabled&&isVis(el)?el:null}
+function ensureVis(el){if(el.closest('.sheet'))return;const r=el.getBoundingClientRect(),h=innerHeight,m=h*.12;
+ if(r.top<m||r.bottom>h-m)window.scrollTo(0,Math.max(0,pageYOffset+r.top-(r.height>h*.6?m:(h-r.height)/2)))}
+function focusEl(el,noScroll){try{el.focus({preventScroll:true})}catch(e){el.focus()}if(!noScroll)ensureVis(el)}
+function focusFirst(){let el=view.screen==='home'?app.querySelector('.cont'):null;
+ if(!el){const l=focusables();el=l.filter(x=>!x.closest('.top'))[0]||l[0]}if(el)focusEl(el,true)}
+// na elk scherm: nieuw scherm = bovenaan beginnen; zelfde scherm = focus blijft op dezelfde knop
+function tvFocus(fk,keep){const s=sig(),changed=s!==lastSig;lastSig=s;const sh=app.querySelector('.sheet');
+ if(sh){if(!sh.contains(document.activeElement)){const b=sh.querySelector('button:not([disabled])');if(b)focusEl(b)}return}
+ if(changed&&!keep){focusFirst();return}
+ const el=fk&&findKey(fk);if(el){focusEl(el);return}
+ const nx=app.querySelector('[data-act=next],[data-act=fcopen],.opt:not([disabled])');if(nx&&isVis(nx)){focusEl(nx);return}
+ focusFirst()}
+// ruimtelijke navigatie: het dichtstbijzijnde element in de richting van de pijl
+function move(dir){const list=focusables();if(!list.length)return;const cur=document.activeElement;
+ if(!cur||list.indexOf(cur)<0){focusEl(list.filter(x=>{const r=x.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})[0]||list[0]);return}
+ const a=cur.getBoundingClientRect(),hor=dir==='left'||dir==='right';let best=null,bs=Infinity;
+ const pass=strict=>list.forEach(el=>{if(el===cur)return;const r=el.getBoundingClientRect();
+  const main=dir==='down'?r.top-a.bottom:dir==='up'?a.top-r.bottom:dir==='right'?r.left-a.right:a.left-r.right;
+  const cross=hor?Math.max(0,r.top-a.bottom,a.top-r.bottom):Math.max(0,r.left-a.right,a.left-r.right);
+  if(strict){if(main<-2||(hor&&cross>0))return}
+  else{const d=dir==='down'?(r.top+r.bottom)-(a.top+a.bottom):dir==='up'?(a.top+a.bottom)-(r.top+r.bottom):dir==='right'?(r.left+r.right)-(a.left+a.right):(a.left+a.right)-(r.left+r.right);if(d<=2)return}
+  const sc=Math.max(0,main)+cross*(hor?4:2);if(sc<bs){bs=sc;best=el}});
+ pass(true);if(!best)pass(false);
+ if(best)focusEl(best);else if(!hor)window.scrollBy(0,(dir==='down'?1:-1)*innerHeight*.5)}
+// Terug-knop van de afstandsbediening: woordblad dicht, anders de terugknop linksboven
+function goBack(){if(tmp.sheet){tmp.sheet=null;render();if(sheetRet)tvFocus(sheetRet,1);return true}
+ const b=app.querySelector('.top .ico[data-act]');if(b){b.click();return true}
+ if(view.screen==='tutorial'&&(view.t||0)>0){view.t--;tmp={};render();return true}return false}
+function tvHist(){if(!(history.state&&history.state.zk))try{history.pushState({zk:1},'')}catch(e){}}
+addEventListener('popstate',()=>{if(!TV)return;if(Date.now()-lastBack<500){tvHist();return}if(goBack())tvHist()});
+document.addEventListener('keydown',e=>{if(!TV)return;const k=e.key||'',kc=e.keyCode,ae=document.activeElement;
+ const dir={ArrowUp:'up',Up:'up',ArrowDown:'down',Down:'down',ArrowLeft:'left',Left:'left',ArrowRight:'right',Right:'right'}[k]||{37:'left',38:'up',39:'right',40:'down'}[kc];
+ if(dir){if(ae&&ae.tagName==='VIDEO'&&(dir==='left'||dir==='right'))return;e.preventDefault();move(dir);return}
+ if(k==='Enter'||kc===13){if(!ae||ae===document.body||!app.contains(ae)){e.preventDefault();focusFirst()}return}
+ if(k==='Escape'||k==='Backspace'||k==='GoBack'||k==='BrowserBack'||kc===10009||kc===8||kc===27){lastBack=Date.now();if(goBack())e.preventDefault()}},true);
+// oudere tv-browsers: geen aspect-ratio en geen flex-gap
+const HAS_AR=!!(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','1/1'));
+function fixAspect(){if(HAS_AR)return;app.querySelectorAll('.cell,.heroWrap,.banner,.tb').forEach(el=>{const w=el.getBoundingClientRect().width;if(!w)return;const L=el.classList;
+ const r=L.contains('heroWrap')?210/360:L.contains('banner')?(TV?0:.5):L.contains('tb')?(el.closest('.cont')?1:TV&&el.closest('.lv')?.5:.625):1;if(r)el.style.height=w*r+'px'})}
+addEventListener('resize',fixAspect);
+(function(){const d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';d.appendChild(document.createElement('div'));d.appendChild(document.createElement('div'));document.body.appendChild(d);if(d.scrollHeight!==1)document.documentElement.classList.add('nogap');document.body.removeChild(d)})();
+
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.theme==='auto')applyLook()})}catch(e){}
 if(!S.tutDone)view={screen:'tutorial',t:0};
 render();
 if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
