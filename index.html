@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zaak·Kasus</title>
-<meta name="theme-color" content="#7A1F2B">
+<meta name="theme-color" content="#A3312B">
 <meta name="description" content="Tweetalige detective-taalapp: Nederlands ⇄ Bahasa Indonesia">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Courier+Prime:wght@400;700&family=Figtree:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#F7F1E6;--ink:#2A1D21;--soft:#4A3B3E;--card:#FFFCF6;--line:#D8C9AE;--pale:#EFE5D3;--acc:#7A1F2B;--acc-t:#7A1F2B;--on-acc:#F7F1E6;--brass-t:#7E611E;--pet:#1F5560;--pet-t:#1F5560;--ok:#DCEAE9;--ok-t:#12363D;--bad:#F6DADA;--bad-t:#7A1F2B;color-scheme:light}
-:root[data-theme=dark]{--bg:#1A1215;--ink:#F3E9D8;--soft:#D9CBB6;--card:#261B1F;--line:#4A3A3F;--pale:#33252A;--acc:#9E2A3A;--acc-t:#EFA3AF;--on-acc:#FFF7EC;--brass-t:#E2C27A;--pet:#2C6E7A;--pet-t:#9CCFD6;--ok:#1E3B3F;--ok-t:#CFEDEF;--bad:#4A2229;--bad-t:#F4C2CA;color-scheme:dark}
+:root{--bg:#E6D9BA;--ink:#2A211B;--soft:#54453A;--card:#F4ECD8;--line:#C9B48C;--pale:#EADFC4;--acc:#A3312B;--acc-t:#962B25;--on-acc:#FBF6EA;--brass-t:#6E5523;--pet:#2B4370;--pet-t:#2B4370;--ok:#DCE3EE;--ok-t:#1D2E50;--bad:#F3D6D0;--bad-t:#8A2520;--desk:rgba(90,70,40,.09);color-scheme:light}
+:root[data-theme=dark]{--desk:rgba(255,240,210,.04);--bg:#1A1215;--ink:#F3E9D8;--soft:#D9CBB6;--card:#261B1F;--line:#4A3A3F;--pale:#33252A;--acc:#9E2A3A;--acc-t:#EFA3AF;--on-acc:#FFF7EC;--brass-t:#E2C27A;--pet:#2C6E7A;--pet-t:#9CCFD6;--ok:#1E3B3F;--ok-t:#CFEDEF;--bad:#4A2229;--bad-t:#F4C2CA;color-scheme:dark}
 html{font-size:16px}html.big{font-size:19px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Figtree',Arial,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
@@ -157,6 +157,32 @@ body[data-spook="1"]{--bg:#120C0E;--ink:#F3E9D8;--soft:#D9CBB6;--card:#1E1418;--
 .cont .tb{margin:0;width:5.6rem;flex:none;aspect-ratio:1;border-radius:.7rem;border:none}.cont .n{font-family:'Limelight',Georgia,serif;font-size:1.3rem;line-height:1.1}
 .cont .prog{margin-top:.35rem}.cont .go{font-size:2rem;line-height:1;color:var(--brass-t);padding-right:.3rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ---------- versie 11: Dossiermap — kraftpapier, getypte documenten, mappen met tabjes ---------- */
+body{background-image:radial-gradient(var(--desk) 1px,transparent 1.3px);background-size:7px 7px}
+.eye{letter-spacing:.04em;text-transform:none;font-size:.8rem}
+h2{font-family:'Courier Prime','Courier New',monospace;font-weight:700;font-size:1.45rem;letter-spacing:-.01em}
+.doc{--ink:#2A211B;--soft:#54453A;--acc-t:#962B25;--pale:#EFE6D2;--line:#D6C7A6;--pet-t:#2B4370;--brass-t:#6E5523;color:var(--ink);position:relative;background-color:#FBF8F0;border:none;border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.12),0 10px 22px -12px rgba(40,25,10,.55);padding:2.2rem 1.2rem 1.3rem;background-image:linear-gradient(90deg,transparent 2.1rem,rgba(163,49,43,.28) 2.1rem 2.2rem,transparent 2.2rem)}
+.doc::before{content:"";position:absolute;top:-.55rem;right:1.8rem;width:.9rem;height:2.6rem;border:2.5px solid #8C8C8C;border-bottom-color:transparent;border-radius:.5rem;transform:rotate(-8deg);pointer-events:none}
+.doc .tg{font-family:'Courier Prime','Courier New',monospace;font-size:1rem;line-height:1.55}
+.doc .line{padding-left:1.4rem}
+.doc.paper{background-color:#EFE4CC;transform:rotate(-.6deg)}
+.line{position:relative;padding-right:2.7rem}
+.tg .spk{position:absolute;right:0;top:-.1rem;width:2.2rem;height:2.2rem;margin:0;border-radius:50%;background:transparent;border:1.5px solid var(--line)}
+.case,.cont,.card,.set,.opt,.wordrow,.sus{border-radius:.35rem .35rem .5rem .5rem}
+.cmini{position:relative;margin-top:.9rem;overflow:visible}
+.cmini::before{content:"";position:absolute;top:-.85rem;left:-1px;width:46%;height:.9rem;background:inherit;border:1px solid var(--line);border-bottom:none;border-radius:.4rem .6rem 0 0}
+.case.dark::before{border-color:#1E1418}
+.tb{border-radius:.3rem .3rem 0 0;border-bottom:none}
+.heroWrap,.banner{border:none;border-radius:2px;box-shadow:0 0 0 .5rem #FBF8F0,0 0 0 calc(.5rem + 1px) rgba(0,0,0,.12),0 14px 26px -10px rgba(40,25,10,.55);transform:rotate(-1deg);margin:.6rem .5rem}
+.cont{border:1px solid var(--line);border-left:6px solid var(--acc);box-shadow:none}
+.btn,.seg,.seg button{border-radius:.35rem}
+.lvh .eye{font-family:'Courier Prime','Courier New',monospace;font-size:1rem;color:var(--ink)!important}
+.opt{font-family:'Courier Prime','Courier New',monospace;font-size:1.1rem}
+.opt .nt{font-family:'Figtree',Arial,sans-serif}
+.board{background:#2A211B;border-radius:2px}
+.stamp{border-color:#A3312B;color:#A3312B;font-family:'Courier Prime','Courier New',monospace;font-weight:700}
+.bubble,.fb.good,.sheet,.toast{background:#2A211B}
+.tv .doc .line{padding-left:1.2rem}.tv .tg .spk{width:2.1rem;height:2.1rem}.tv .cmini{margin-top:1rem}
 /* ---------- tv-stand (versie 10): 16:9, grote letters, bediening met pijltjes en OK ---------- */
 .hm,.hmA,.hmB,.lvs,.lv,.pzw,.pzA,.pzB{display:contents}
 .tvkeys{display:none}
@@ -725,7 +751,7 @@ function settings(){const sw=(k,v,l)=>`<button class="sw" role="switch" aria-che
  ${TV?'':`<div class="row2"><button class="btn soft" data-act="export">${esc(t('saveFile'))}</button><button class="btn soft" data-act="import">${esc(t('restore'))}</button></div>
  <p class="small muted">${esc(t('saveTxt'))}</p>`}<div class="row2"><button class="btn soft" data-act="tut">${esc(t('tutorial'))}</button>${HAS_VIDEO?`<button class="btn soft" data-act="video">${esc(t('video'))}</button>`:''}</div><input type="file" id="imp" accept="application/json,.json" hidden>
  ${tmp.wipe?`<div class="card" role="group" aria-label="${esc(t('wipeAsk'))}"><p style="font-weight:700;margin-bottom:.6rem">${esc(t('wipeAsk'))}</p><div style="display:flex;flex-direction:column;gap:.5rem"><button class="btn" data-act="wipe" data-v="prog">${esc(t('wipeProg'))}</button><button class="btn ghost" data-act="wipe" data-v="all">${esc(t('wipeAllTxt'))}</button><button class="btn soft" data-act="wipe" data-v="no">${esc(t('cancel'))}</button></div></div>`:`<button class="btn ghost" data-act="wipeask">${esc(t('wipe'))}…</button>`}
- <p class="small muted" style="text-align:center">Zaak·Kasus · versie 10</p>`}
+ <p class="small muted" style="text-align:center">Zaak·Kasus · versie 11</p>`}
 // ---------- oefenzaak (eerste start) ----------
 const TUT={id:'oefenzaak',level:'S',country:'NL',words:[],puzzle:{rooms:['KKT','KHT','HHT'],
  roomNames:{K:{nl:'Keuken',id:'Dapur'},T:{nl:'Tuin',id:'Taman'},H:{nl:'Hal',id:'Lorong'}},
