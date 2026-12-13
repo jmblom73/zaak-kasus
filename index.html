@@ -184,6 +184,9 @@ h2{font-family:'Courier Prime','Courier New',monospace;font-weight:700;font-size
 .stamp{border-color:#A3312B;color:#A3312B;font-family:'Courier Prime','Courier New',monospace;font-weight:700}
 .bubble,.fb.good,.sheet,.toast{background:#2A211B}
 .tv .tg .spk{width:2.1rem;height:2.1rem}.tv .cmini{margin-top:1rem}
+.trtop{display:flex;justify-content:flex-end;margin-bottom:-.3rem}.trtop .btn{width:auto;min-height:2.6rem!important;padding:.3rem 1rem;gap:.4rem}
+.trl{align-self:flex-start;font:inherit;font-size:.8rem;font-weight:600;color:var(--pet-t);background:none;border:1px dashed var(--line);border-radius:99px;padding:.1rem .7rem;margin-top:.15rem;min-height:1.9rem;cursor:pointer}.trl::after{content:' \25BE'}
+.tv .trl{min-height:1.6rem}
 /* ---------- versie 12: pc-stand (breed scherm, muis en toetsenbord) ---------- */
 html.wide{font-size:17px}html.wide.big{font-size:20px}
 .wide .wrap{max-width:48rem;padding:2rem 2rem 3rem}
@@ -261,7 +264,7 @@ const T = {
  words:{nl:'Woordenlijst',id:'Daftar kata'}, dossier:{nl:'Dossier',id:'Berkas'}, settings:{nl:'Instellingen',id:'Pengaturan'},
  back:{nl:'Terug',id:'Kembali'}, next:{nl:'Verder',id:'Berikutnya'}, home:{nl:'Naar het beginscherm',id:'Ke halaman utama'},
  notebook:{nl:'Notitieboek',id:'Buku catatan'}, noClues:{nl:'Nog geen aanwijzingen.',id:'Belum ada petunjuk.'},
- showT:{nl:'Toon vertaling',id:'Tampilkan terjemahan'}, hideT:{nl:'Verberg vertaling',id:'Sembunyikan terjemahan'},
+ trl:{nl:'Vertaling',id:'Terjemahan'},showT:{nl:'Toon vertaling',id:'Tampilkan terjemahan'}, hideT:{nl:'Verberg vertaling',id:'Sembunyikan terjemahan'},
  q:{nl:'Vraag',id:'Pertanyaan'}, of:{nl:'van',id:'dari'},
  tf:{nl:['Juist','Onjuist'],id:['Benar','Salah']},
  good:{nl:'Goed!',id:'Betul!'}, goodClue:{nl:'Goed! Aanwijzing gevonden.',id:'Betul! Petunjuk ditemukan.'},
@@ -382,7 +385,7 @@ function tapText(txt,c,lg){if(!c)return esc(txt);const toks=txt.split(/(\s+)/).f
  return out}
 // Een tekstregel: de taal die je leert groot (met tikbare woorden en een luidspreker), de vertaling eronder.
 function ln(o,showNat,c,voice){const sh=showNat===undefined?trOn():showNat;const id='L'+(LINES.push({o,voice})-1);
- return `<div class="line"><span class="tg" lang="${tgt()}">${tapText(o[tgt()],c,tgt())}${HAS_TTS?` <button class="spk" data-act="say" data-l="${id}" aria-label="${esc(t('read'))}">${icoSpk}</button>`:''}</span>${sh?`<span class="nt" lang="${nat()}">${esc(o[nat()])}</span>`:''}</div>`}
+ return `<div class="line"><span class="tg" lang="${tgt()}">${tapText(o[tgt()],c,tgt())}${HAS_TTS?` <button class="spk" data-act="say" data-l="${id}" aria-label="${esc(t('read'))}">${icoSpk}</button>`:''}</span>${sh||(tmp.op&&tmp.op[id])?`<span class="nt" lang="${nat()}">${esc(o[nat()])}</span>`:lvl()==='G'?`<button class="trl" data-act="trl" data-l="${id}" lang="${nat()}">${esc(t('trl'))}</button>`:''}</div>`}
 let LINES=[];
 const icoSpk='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg>';
 function exampleOf(c,w){const lg=tgt(),f=formsOf(w,lg);const all=[c.intro.lines,...c.docs.map(d=>d.lines),c.outro.lines].flat();
@@ -443,13 +446,14 @@ function caseView(){const c=ZAKEN[view.i],st=cs(c.id),ss=steps(c);if(st.step>=ss
  const head=`<div class="top"><button class="ico" data-act="home" aria-label="${esc(t('back'))}">${icoBack}</button><div style="display:flex;flex-direction:column;flex:1;min-width:0"><span class="eye">${esc(c.country+' · '+LVL[c.level][nat()])}</span><span class="disp" style="font-size:1.3rem">${esc(c.place)}</span></div><button class="ico" data-act="notebook" aria-label="${esc(t('notebook'))}" title="${esc(t('notebook'))}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3h11a2 2 0 012 2v16H6a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M8 8h7M8 12h7"/></svg></button></div>`;
  return head+bar+({intro:sIntro,q:sQ,preview:sPreview,doc:sDoc,interview:sInterview,accuse:sAccuse,puzzle:sPuzzle,outro:sOutro}[s.k])(c,st,s)}
 const nextBtn=(lab)=>`<button class="btn" data-act="next">${esc(lab||t('next'))}</button>`;
+const trTop=()=>{const b=lvl()==='G'?'':trToggle();return b?`<div class="trtop">${b}</div>`:''};
 function trToggle(){if(lvl()==='L')return '';const on=trOn();return `<button class="btn soft" data-act="tr" aria-pressed="${on}" style="min-height:2.75rem;font-size:.9rem">${esc(on?t('hideT'):t('showT'))}</button>`}
 const curCase=()=>view.screen==='caseView'||view.screen==='notebook'?ZAKEN[view.i]:null;
 const lvl=()=>{const c=curCase();return c?c.level:'S'};
 // Starter: vertaling zichtbaar (instelbaar); Gevorderd: op verzoek; Lanjut: alleen per woord.
 const trOn=()=>lvl()==='L'?false:tmp.tr!==undefined?tmp.tr:(lvl()==='S'&&S.show==='both');
-function sIntro(c){return `<div class="banner">${scene(c.id,c.level)}</div><div class="doc paper"><span class="eye" style="color:#7A1F2B">${esc(c.intro.kind[tgt()])}</span><h2 lang="${tgt()}">${esc(c.intro.title[tgt()])}</h2>${trOn()?`<p class="nt">${esc(c.intro.title[nat()])}</p>`:''}${c.intro.lines.map(l=>ln(l,trOn(),c)).join('')}</div><p class="small muted">${esc(t('tapHint'))}</p><div class="row2">${trToggle()}${readAllBtn(c.intro.lines)}</div>${nextBtn()}`}
-function sDoc(c,st,s){const d=c.docs[s.i];if(d.scare&&S.spooky&&c.level!=='S'&&!tmp.scared){tmp.scared=1;setTimeout(scare,700)}const who=speakerOf(c,d);return `<div class="doc"><div style="display:flex;gap:.8rem;align-items:center">${who?portrait(who,58):''}<div style="display:flex;flex-direction:column;gap:.2rem"><span class="eye" style="margin:0">${esc(d.kind[tgt()])}${trOn()?' · '+esc(d.kind[nat()]):''}</span><h2 lang="${tgt()}" style="color:var(--acc-t)">${esc(d.title[tgt()])}</h2></div></div>${d.lines.map(l=>ln(l,trOn(),c,d.voice)).join('')}</div><div class="row2">${trToggle()}${readAllBtn(d.lines,d.voice)}</div>${nextBtn()}`}
+function sIntro(c){return `<div class="banner">${scene(c.id,c.level)}</div>${trTop()}<div class="doc paper"><span class="eye" style="color:#7A1F2B">${esc(c.intro.kind[tgt()])}</span><h2 lang="${tgt()}">${esc(c.intro.title[tgt()])}</h2>${trOn()?`<p class="nt">${esc(c.intro.title[nat()])}</p>`:''}${c.intro.lines.map(l=>ln(l,trOn(),c)).join('')}</div><p class="small muted">${esc(t('tapHint'))}</p><div>${readAllBtn(c.intro.lines)}</div>${nextBtn()}`}
+function sDoc(c,st,s){const d=c.docs[s.i];if(d.scare&&S.spooky&&c.level!=='S'&&!tmp.scared){tmp.scared=1;setTimeout(scare,700)}const who=speakerOf(c,d);return `${trTop()}<div class="doc"><div style="display:flex;gap:.8rem;align-items:center">${who?portrait(who,58):''}<div style="display:flex;flex-direction:column;gap:.2rem"><span class="eye" style="margin:0">${esc(d.kind[tgt()])}${trOn()?' · '+esc(d.kind[nat()]):''}</span><h2 lang="${tgt()}" style="color:var(--acc-t)">${esc(d.title[tgt()])}</h2></div></div>${d.lines.map(l=>ln(l,trOn(),c,d.voice)).join('')}</div><div>${readAllBtn(d.lines,d.voice)}</div>${nextBtn()}`}
 function sPreview(c){const w=c.words.slice(0,5);const g=c.grammar[nat()];
  return `<span class="eye">${esc(t('preview'))}</span><p class="muted">${esc(t('previewTxt'))}</p>${w.map((x,i)=>`<div class="wordrow"><button class="w" data-act="word" data-w="${i}" style="font-size:1.1rem;font-weight:700" lang="${tgt()}">${esc(x[tgt()])}</button><span class="muted" lang="${nat()}">${esc(x[nat()])}${ioKnown(x)?' ✓':''}</span></div>`).join('')}${c.words.length>5?`<details class="card" ${tmp.more?'open':''} ontoggle="tmp.more=this.open"><summary style="cursor:pointer;font-weight:700">${esc(t('moreW'))} (${c.words.length-5})</summary>${c.words.slice(5).map((x,j)=>`<div class="wordrow"><button class="w" data-act="word" data-w="${j+5}" style="font-weight:700" lang="${tgt()}">${esc(x[tgt()])}</button><span class="muted small" lang="${nat()}">${esc(x[nat()])}${x.banjar?' <span class="bj">Banjar</span>':''}${ioKnown(x)?' ✓':''}</span></div>`).join('')}</details>`:''}
  <div class="card"><b style="color:var(--pet-t)">${esc(g.title)}</b><p class="small" style="margin:.3rem 0 .4rem">${esc(g.text)}</p><table class="g">${g.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>${nextBtn()}`}
@@ -879,6 +883,7 @@ function onAct(e){const el=e.currentTarget,a=el.dataset.act;const c=view.screen=
  case 'words':case 'dossier':case 'settings':go({screen:a});break;
  case 'notebook':go({screen:'notebook',i:view.i});break;
  case 'tr':tmp.tr=!trOn();render();break;
+ case 'trl':tmp.op=tmp.op||{};tmp.op[el.dataset.l]=1;render();break;
  case 'next':if(view.screen==='tutorial'){view.t=(view.t||0)+1;tmp={};render();window.scrollTo(0,0);break}st.step++;tmp={};save();render();window.scrollTo(0,0);break;
  case 'ans':{const s=steps(c)[st.step],q=c.questions[s.i],i=+el.dataset.i;if(i===q.a){st.done[c.id+':'+s.i]=1;if(q.clue&&!st.clues.includes(q.clue))st.clues.push(q.clue);tmp.wrong=[]}else{tmp.wrong=(tmp.wrong||[]).concat(i);st.errors++}save();render();break}
  case 'iv':{try{if(rec)rec.abort()}catch(e){}const off=tmp.srOff;tmp={iv:+el.dataset.i,srOff:off};render();break}
