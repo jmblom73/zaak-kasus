@@ -1,5 +1,5 @@
 Zaak·Kasus · tweetalige detective-taalapp (Nederlands ⇄ Bahasa Indonesia)
-Versie 12 · december 2026 (403 woorden, 29 Banjar) · https://jmblom73.github.io/zaak-kasus/
+Versie 12.4 · december 2026 (403 woorden, 29 Banjar) · https://jmblom73.github.io/zaak-kasus/
 
 WAT IS HET
 Je lost zes detectivezaken op en leert onderweg Indonesisch (of, als Indonesiër, Nederlands).
@@ -62,3 +62,10 @@ Instellingen > Systeem > Talen > Tekst-naar-spraak (Google).
 STERREN
 Drie sterren als alles goed gaat. Twee of meer fouten kost een ster, vijf of meer nog een.
 Elke hint kost een halve ster. "Onthul de dader" geeft hoogstens twee sterren.
+
+COPYRIGHT EN LICENTIE
+© 2026 jmblom73. Verhalen, puzzels, woordenlijsten, tekeningen, filmpjes en code vallen onder
+CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/deed.nl): delen en bewerken mag
+met naamsvermelding, niet commercieel. De volledige tekst staat in LICENSE.
+De lettertypen Courier Prime, Figtree en Limelight (via Google Fonts) vallen onder de
+SIL Open Font License 1.1.
