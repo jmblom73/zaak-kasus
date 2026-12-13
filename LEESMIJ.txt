@@ -4,7 +4,7 @@ Versie 12.4 · december 2026 (403 woorden, 29 Banjar) · https://jmblom73.github
 WAT IS HET
 Je lost zes detectivezaken op en leert onderweg Indonesisch (of, als Indonesiër, Nederlands).
 Per zaak lees je een krantenknipsel en documenten, beantwoord je vragen, ondervraag je een
-verdachte met je stem en los je tot slot een mini-Murdoku op. Een rode draad loopt door alle zaken.
+verdachte met je stem en los je tot slot een logische puzzel op (wie was waar?). Een rode draad loopt door alle zaken.
 Niveaus: Starter (2 zaken, puzzel 4×4), Gevorderd (2 zaken, 5×5), Lanjut (2 zaken, 6×6).
 
 INSTALLEREN OP ANDROID
